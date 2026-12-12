@@ -97,10 +97,15 @@ python -m profiling.sampling attach --duration 10 --async-aware --flamegraph -o 
 **Currently in Development**
 
 ### Completed
-- Backend setup and API development.
-- CPU, memory, and event-loop blocker simulations.
-- Live Python process profiling.
-- HTML flamegraph generation.
+1. FastAPI backend setup.
+2. CPU, memory and event-loop blocking simulations.
+3. Live Python process profiling.
+4. Captured 10,000 profiling samples.
+5. Generated an HTML flamegraph.
+6. Created and published your GitHub README.
+7. Corrected .gitignore.
+8. Removed unwanted Python cache tracking.
+9. Successfully synchronized local changes with GitHub.
 
 ### Upcoming
 - Event-loop blocker detection.
