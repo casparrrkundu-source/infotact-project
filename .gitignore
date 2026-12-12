@@ -1,10 +1,14 @@
 .env
 .env.*
-! .env.example
+!.env.example
+
 node_modules/
-_pycache_/
-* .pyc
-.DS_store
+
+__pycache__/
+*.pyc
+
+.DS_Store
+
 .venv/
 venv/
-
+tachyonpulse_profile.html
