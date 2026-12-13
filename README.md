@@ -1,125 +1,176 @@
 # TachyonPulse 🚀
-### Python Performance Monitoring & Profiling System
+### Python Performance Monitoring and Profiling System
 
-TachyonPulse is a Python-based performance monitoring and profiling project designed to analyze application performance, identify bottlenecks, and visualize profiling results.
+TachyonPulse is a Python-based performance monitoring and profiling system designed to simulate workloads, analyze application performance, and detect event-loop delays.
+
+The project uses FastAPI and Python's asynchronous programming capabilities to provide workload simulation and performance monitoring through REST APIs.
 
 ## 🎯 Project Objectives
-- Monitor Python application performance.
-- Identify CPU-intensive operations.
-- Simulate memory growth.
-- Detect event-loop blocking.
-- Profile running Python processes.
-- Generate flamegraph visualizations.
 
-## 🛠️ Technologies Used
-- Python 3.15
-- FastAPI
-- Uvicorn
-- Asyncio
-- psutil
-- Python Profiling API
-- Git & GitHub
+- Monitor Python application performance.
+- Simulate CPU-intensive and memory-intensive workloads.
+- Generate profiling reports and flamegraphs.
+- Detect event-loop scheduling delays.
+- Provide API endpoints to access performance monitoring results.
+
+## 🛠️ Technology Stack
+
+- **Language:** Python 3.15
+- **Backend Framework:** FastAPI
+- **ASGI Server:** Uvicorn
+- **Asynchronous Programming:** asyncio
+- **Performance Measurement:** time and time.perf_counter()
+- **Version Control:** Git and GitHub
 
 ## ✨ Implemented Features
-- FastAPI backend application.
-- CPU workload simulation.
-- Memory growth simulation and memory clearing.
-- Event-loop blocking simulation.
-- Live process profiling using PID attachment.
-- Async-aware profiling.
-- HTML flamegraph generation.
 
-## 📂 Project Structure
+### 1. CPU Workload Simulation
+Simulates CPU-intensive operations to observe application performance under computational load.
 
-```text
-infotact-project/
-├── backend/
-│   └── app/
-│       ├── __init__.py
-│       ├── main.py
-│       └── simulator.py
-├── .gitignore
-└── README.md
-```
+### 2. Memory Growth Simulation
+Allocates and retains memory blocks to simulate memory consumption and provides an endpoint to clear the allocated memory.
 
-## ⚙️ Installation
+### 3. Event-Loop Blocking Simulation
+Introduces intentional blocking operations to test how event-loop delays affect asynchronous application execution.
 
-Clone the repository:
+### 4. Python Performance Profiling
+Supports sampling-based profiling and flamegraph generation to visualize application performance and identify performance hotspots.
+
+### 5. Event-Loop Blocker Detection
+Implements a background monitoring system that measures event-loop scheduling delays.
+
+- Default detection threshold: 50 milliseconds.
+- Monitoring runs continuously in the background.
+- Delays exceeding the threshold are recorded.
+- Each detected event includes a timestamp, measured delay, and threshold.
+
+### 6. Blocker Monitoring API
+Provides a REST API endpoint to retrieve detected event-loop delays and monitoring statistics.
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Application welcome endpoint |
+| GET | `/health` | Health check |
+| GET | `/simulate/cpu` | Simulate CPU-intensive workload |
+| GET | `/simulate/memory` | Simulate memory growth |
+| POST | `/simulate/memory/clear` | Clear simulated memory |
+| GET | `/simulate/block` | Simulate event-loop blocking |
+| GET | `/blockers` | Retrieve detected event-loop delays |
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/casparrrkundu-source/infotact-project.git
 ```
 
-Move into the project folder:
+### 2. Navigate to the Project Directory
 
 ```bash
 cd infotact-project
 ```
 
-Create a virtual environment:
+### 3. Create a Virtual Environment
 
 ```bash
-py -3.15 -m venv .venv
+python -m venv .venv
 ```
 
-Activate it in Windows PowerShell:
+### 4. Install Dependencies
+
+```bash
+.venv\Scripts\python.exe -m pip install fastapi uvicorn
+```
+
+### 5. Start the Application
+
+```bash
+.venv\Scripts\python.exe -m uvicorn backend.app.main:app --port 8002
+```
+
+The application will be available at:
+
+`http://127.0.0.1:8002`
+
+## 🧪 Testing the Application
+
+### Test Event-Loop Blocking
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+Invoke-RestMethod -Uri "http://127.0.0.1:8002/simulate/block?milliseconds=200"
 ```
 
-Install dependencies:
+### Check Detected Blockers
 
-```bash
-python -m pip install fastapi "uvicorn[standard]" psutil
+```powershell
+Invoke-RestMethod -Uri "http://127.0.0.1:8002/blockers"
 ```
 
-## ▶️ Run the Application
+### Example Blocker Detection Response
 
-```bash
-python -m uvicorn backend.app.main:app --port 8001
+```json
+{
+  "threshold_ms": 50,
+  "total_blockers": 1,
+  "blockers": [
+    {
+      "timestamp": "2026-12-13T05:24:40.573440",
+      "delay_ms": 217.48,
+      "threshold_ms": 50
+    }
+  ]
+}
 ```
 
-Open the API documentation:
+The measured delay above is an example from a successful test run.
 
-http://127.0.0.1:8001/docs
+## 📖 API Documentation
 
-## 📊 Run the Profiler
+FastAPI automatically generates interactive API documentation.
 
-Replace `YOUR_PID` with your application's process ID:
+After starting the server, open:
 
-```bash
-python -m profiling.sampling attach --duration 10 --async-aware --flamegraph -o tachyonpulse_profile.html YOUR_PID
+`http://127.0.0.1:8002/docs`
+
+## 📁 Project Structure
+
+```text
+infotact-project/
+│
+├── backend/
+│   └── app/
+│       ├── __init__.py
+│       ├── main.py
+│       ├── simulator.py
+│       └── blocker_detector.py
+│
+├── .gitignore
+└── README.md
 ```
 
-## 🚧 Project Status
+## 🚧 Future Enhancements
 
-**Currently in Development**
-
-### Completed
-1. FastAPI backend setup.
-2. CPU, memory and event-loop blocking simulations.
-3. Live Python process profiling.
-4. Captured 10,000 profiling samples.
-5. Generated an HTML flamegraph.
-6. Created and published your GitHub README.
-7. Corrected .gitignore.
-8. Removed unwanted Python cache tracking.
-9. Successfully synchronized local changes with GitHub.
-
-### Upcoming
-- Event-loop blocker detection.
-- Advanced async task analysis.
+- Start and stop monitoring through API endpoints.
+- Advanced event-loop blocker analysis.
+- Identification of specific blocking functions.
+- Asynchronous task performance analysis.
 - Differential flamegraph comparison.
 - Live performance monitoring dashboard.
 - WebSocket-based performance updates.
+- Hung-process monitoring and reporting.
 
-## 👨‍💻 Project Information
+## 📌 Project Status
 
-**Organization:** Infotact  
-**Project:** TachyonPulse  
-**Category:** Python Development | Performance Profiling
+**Current Status: Core Workload Simulation, Performance Profiling, and Event-Loop Delay Detection Implemented.**
 
-## 🎯 Future Goal
+The project is under active development, with additional monitoring and analysis capabilities planned for future milestones.
 
-To develop a lightweight performance monitoring system that helps developers identify application bottlenecks and optimize Python applications.
+## 👨‍💻 Author
+
+Developed as part of an industrial training project.
+
+**Project Name:** TachyonPulse  
+**Repository:** https://github.com/casparrrkundu-source/infotact-project
