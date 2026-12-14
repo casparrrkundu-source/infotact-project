@@ -3,7 +3,7 @@ from datetime import datetime
 
 from .simulator import router as simulator_router
 from .blocker_detector import EventLoopBlockerDetector
-
+from .system_monitor import get_system_metrics
 app = FastAPI(
     title="TachyonPulse",
     description="Python Performance Monitoring and Profiling System",
@@ -14,7 +14,9 @@ app = FastAPI(
 app.include_router(simulator_router)
 
 blocker_detector = EventLoopBlockerDetector(threshold_ms=50)
-
+@app.get("/system/metrics")
+def system_metrics():
+    return get_system_metrics()
 
 @app.get("/")
 def home():
