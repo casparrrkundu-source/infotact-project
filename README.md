@@ -1,58 +1,76 @@
-# TachyonPulse – Python Performance Monitoring and Profiling System
+# ⚡ TachyonPulse
+### Python Performance Monitoring and Profiling System
 
-TachyonPulse is a Python-based performance monitoring and profiling system designed to simulate workloads, analyze application performance, detect event-loop delays, and monitor system resource utilization.
+TachyonPulse is a Python-based performance monitoring and profiling system developed using **FastAPI, Python, HTML, CSS, and JavaScript**. It is designed to monitor system resources, simulate workloads, detect event-loop blocking, and provide real-time performance information through a web-based dashboard.
 
-The project uses **FastAPI** to provide APIs for performance testing and monitoring.
+**Project:** TachyonPulse  
+**Internship Organization:** Infotact  
+**Domain:** Python Development | Performance Monitoring  
+**Version:** 0.1.0  
+**Status:** In Development
+
+---
 
 ## 🚀 Project Overview
 
-TachyonPulse aims to help developers understand application performance, identify potential bottlenecks, and monitor CPU and memory utilization through a centralized monitoring system.
+TachyonPulse aims to help developers understand application performance and identify potential bottlenecks.
 
-## ✅ Features Implemented
+The system provides backend APIs for monitoring CPU and RAM utilization, simulating CPU and memory workloads, and detecting event-loop delays. A frontend dashboard displays live system metrics in an easy-to-understand interface.
+
+## ✨ Features Implemented
 
 ### 1. FastAPI Backend
-- Developed the backend using FastAPI.
-- Integrated API endpoints for workload simulation and performance monitoring.
-- Added a health-check endpoint.
-- Enabled interactive API documentation using Swagger UI.
+- Developed a REST API using FastAPI.
+- Implemented health-check and monitoring endpoints.
+- Integrated workload simulation and monitoring modules.
 
-### 2. Workload Simulation
-- CPU workload simulation.
-- Memory allocation simulation.
-- Memory clearing functionality.
-- Event-loop blocking simulation.
+### 2. CPU Workload Simulation
+- Simulates CPU-intensive workloads.
+- Allows configurable simulation duration.
 
-### 3. Performance Profiling
-- Implemented sampling-based performance profiling.
-- Generated HTML flamegraph output for performance analysis.
+### 3. Memory Workload Simulation
+- Simulates memory consumption.
+- Supports configurable memory allocation.
+- Includes an API to clear simulated memory.
 
-### 4. Event Loop Blocker Detection
-- Developed an Event Loop Blocker Detector.
-- Configured a default delay threshold of 50 milliseconds.
-- Implemented background event-loop delay monitoring.
-- Recorded detected delays with timestamps.
-- Added monitoring start, stop, and status APIs.
+### 4. Event-Loop Blocker Detection
+- Detects event-loop delays.
+- Uses a configurable blocking threshold of 50 milliseconds.
+- Records detected delays and timestamps.
 
-### 5. System Performance Monitoring
-- Integrated the `psutil` Python library.
-- Implemented actual system CPU usage monitoring.
-- Implemented RAM utilization monitoring.
-- Added total RAM and available RAM information.
-- Created the `/system/metrics` API endpoint.
-- Successfully tested the endpoint through Swagger UI with HTTP 200.
+### 5. System CPU and RAM Monitoring
+- Collects actual system CPU utilization.
+- Monitors RAM usage percentage.
+- Reports total and available RAM.
 
-## 🛠️ Technology Stack
+### 6. Live Web Dashboard
+- Developed using HTML, CSS, and JavaScript.
+- Displays CPU usage and RAM usage.
+- Shows total and available system RAM.
+- Automatically refreshes monitoring metrics.
+- Connected to the FastAPI backend.
 
-- **Language:** Python
-- **Backend Framework:** FastAPI
-- **Server:** Uvicorn
-- **System Monitoring:** psutil
-- **Asynchronous Programming:** asyncio
-- **Performance Profiling:** Python profiling tools
-- **API Testing:** Swagger UI
-- **Version Control:** Git and GitHub
+### 7. GitHub Integration
+- Project source code maintained using Git and GitHub.
+- Regular commits and repository updates.
+- Updated project documentation.
 
-## 📂 Project Structure
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| FastAPI | REST API framework |
+| Uvicorn | ASGI server |
+| Psutil | System resource monitoring |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Live metric updates |
+| Git & GitHub | Version control |
+
+## 📁 Project Structure
 
 ```text
 infotact-project/
@@ -64,6 +82,9 @@ infotact-project/
 │       ├── blocker_detector.py
 │       └── system_monitor.py
 │
+├── frontend/
+│   └── index.html
+│
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -71,102 +92,124 @@ infotact-project/
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
+### Prerequisites
+- Python
+- Visual Studio Code
+- Git
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/casparrrkundu-source/infotact-project.git
 ```
 
-### 2. Navigate to the Project Folder
+### Step 2: Open the Project Folder
 
 ```bash
 cd infotact-project
 ```
 
-### 3. Install Dependencies
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 4: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Start the FastAPI Server
+If installing dependencies individually:
 
-On Windows, using the project's virtual environment:
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --port 8003
+```bash
+pip install fastapi uvicorn psutil
 ```
 
-### 5. Open API Documentation
+### Step 5: Start the Backend
 
-Visit:
+```bash
+python -m uvicorn backend.app.main:app --port 8003
+```
+
+Backend URL:
+
+http://127.0.0.1:8003
+
+API Documentation:
 
 http://127.0.0.1:8003/docs
 
-## 🔗 Available API Endpoints
+### Step 6: Start the Frontend
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Welcome endpoint |
-| GET | `/health` | Backend health check |
-| GET | `/simulate/cpu` | Simulate CPU workload |
-| GET | `/simulate/memory` | Simulate memory allocation |
-| POST | `/simulate/memory/clear` | Clear simulated memory |
-| GET | `/simulate/block` | Simulate event-loop blocking |
-| GET | `/blockers` | Retrieve detected blockers |
-| POST | `/monitor/start` | Start blocker monitoring |
-| POST | `/monitor/stop` | Stop blocker monitoring |
-| GET | `/monitor/status` | Check monitoring status |
-| GET | `/system/metrics` | Retrieve CPU and RAM metrics |
+Open a second terminal and run:
 
-## 🔮 Future Goals
+```bash
+python -m http.server 5500 --directory frontend
+```
 
-The following features are planned for future development:
+Dashboard URL:
 
-1. **Live Performance Dashboard**
-   - Develop a user-friendly dashboard.
-   - Display CPU and RAM utilization dynamically.
-   - Show real-time performance information.
+http://127.0.0.1:5500
 
-2. **Advanced System Monitoring**
-   - Improve continuous CPU and RAM monitoring.
-   - Add more system resource metrics.
-
-3. **Performance Analytics**
-   - Analyze historical performance data.
-   - Identify performance trends and resource bottlenecks.
-
-4. **Advanced Bottleneck Detection**
-   - Improve identification of performance-related issues.
-   - Provide more detailed diagnostic information.
-
-5. **Visualization and Reporting**
-   - Add interactive charts and graphs.
-   - Generate performance reports.
-
-6. **Testing and Optimization**
-   - Perform comprehensive testing.
-   - Improve reliability and application performance.
-
-## 📊 Current Project Status
-
-**Backend Development and Basic System Monitoring – In Progress**
-
-The core backend, workload simulators, profiling functionality, event-loop blocker detection, and basic system CPU/RAM metrics API have been implemented and tested successfully.
-
-The live performance dashboard, advanced analytics, and additional monitoring capabilities are planned for upcoming development.
-
-## 🎯 Project Objective
-
-The main objective of TachyonPulse is to develop a practical Python performance monitoring and profiling platform that helps developers monitor system resources, analyze application behavior, and understand performance bottlenecks.
-
-## 👨‍💻 Author
-
-Developed as part of the Infotact internship project.
-
-**GitHub Repository:**  
-https://github.com/casparrrkundu-source/infotact-project
+**Note:** Keep both backend and frontend servers running while using the dashboard.
 
 ---
 
-*This project is currently under active development.*
+## 🔗 Important API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Home endpoint |
+| GET | `/health` | Backend health check |
+| GET | `/blockers` | Event-loop blocker information |
+| GET | `/monitor/status` | Monitoring status |
+| POST | `/monitor/start` | Start monitoring |
+| POST | `/monitor/stop` | Stop monitoring |
+| GET | `/system/metrics` | System CPU and RAM metrics |
+| GET | `/simulate/cpu` | Simulate CPU workload |
+| GET | `/simulate/memory` | Simulate memory workload |
+| POST | `/simulate/memory/clear` | Clear simulated memory |
+| GET | `/simulate/block` | Simulate event-loop blocking |
+
+## 📊 Dashboard Preview
+
+The TachyonPulse dashboard currently displays:
+
+- Live CPU utilization.
+- Live RAM utilization.
+- Total system RAM.
+- Available system RAM.
+- Automatically refreshed monitoring values.
+
+The dashboard is being developed further to include event-loop blocker information and interactive monitoring controls.
+
+## 🔮 Future Development Goals
+
+The following improvements are planned:
+
+1. Integrate event-loop blocker detection into the frontend dashboard.
+2. Display total detected blockers and delay times.
+3. Add interactive Start and Stop monitoring buttons.
+4. Implement performance history and graphical charts.
+5. Improve profiling and bottleneck analysis.
+6. Enhance dashboard design and user experience.
+7. Perform complete system testing and debugging.
+
+## 🎯 Project Objective
+
+The main objective of TachyonPulse is to develop a practical Python performance monitoring system that helps developers observe system resource usage, simulate workloads, identify event-loop delays, and understand application performance through a centralized dashboard.
+
+---
+
+## 👨‍💻 Developer
+
+**Developed as part of the Infotact Internship Project.**
+
+**Project Name:** TachyonPulse  
+**Repository:** https://github.com/casparrrkundu-source/infotact-project
+
+---
+
+*Building a smarter way to monitor Python application performance.*
