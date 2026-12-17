@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TachyonPulse | Performance Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #172338;
+            padding: 22px 35px;
+            border-bottom: 1px solid #293950;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #38bdf8;
+        }
+
+        header p {
+            color: #a7b5c8;
+            margin-bottom: 0;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e2b40;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            color: #a7b5c8;
+            font-size: 18px;
+        }
+
+        .value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .status {
+            color: #a7b5c8;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>TachyonPulse</h1>
+        <p>Python Performance Monitoring Dashboard</p>
+    </header>
+
+    <main>
+        <h2>System Performance Overview</h2>
+
+        <section class="metrics">
+            <div class="card">
+                <h2>CPU Usage</h2>
+                <div class="value" id="cpu">--%</div>
+                <p>Processor utilization</p>
+            </div>
+
+            <div class="card">
+                <h2>RAM Usage</h2>
+                <div class="value" id="ram">--%</div>
+                <p>Memory utilization</p>
+            </div>
+
+            <div class="card">
+                <h2>Total RAM</h2>
+                <div class="value" id="total-ram">-- MB</div>
+                <p>Installed system memory</p>
+            </div>
+
+            <div class="card">
+                <h2>Available RAM</h2>
+                <div class="value" id="available-ram">-- MB</div>
+                <p>Currently available memory</p>
+            </div>
+        </section>
+
+        <p class="status" id="status">Connecting to backend...</p>
+    </main>
+
+    <script>
+        async function updateMetrics() {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:8003/system/metrics"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to fetch system metrics");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("cpu").textContent =
+                    data.cpu_usage_percent + "%";
+
+                document.getElementById("ram").textContent =
+                    data.ram_usage_percent + "%";
+
+                document.getElementById("total-ram").textContent =
+                    data.total_ram_mb.toLocaleString() + " MB";
+
+                document.getElementById("available-ram").textContent =
+                    data.available_ram_mb.toLocaleString() + " MB";
+
+                document.getElementById("status").textContent =
+                    "Live system metrics updating every 2 seconds.";
+
+            } catch (error) {
+                console.error("Dashboard error:", error);
+
+                document.getElementById("status").textContent =
+                    "Unable to connect to backend.";
+            }
+        }
+
+        updateMetrics();
+        setInterval(updateMetrics, 2000);
+    </script>
+</body>
+</html>
