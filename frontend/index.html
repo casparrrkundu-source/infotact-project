@@ -61,6 +61,42 @@
             margin-top: 25px;
         }
 
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #start-btn {
+            background: #16a34a;
+            color: white;
+        }
+
+        #stop-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .monitor-status {
+            color: #facc15;
+            font-weight: bold;
+        }
+
         @media (max-width: 600px) {
             .metrics {
                 grid-template-columns: 1fr;
@@ -104,7 +140,47 @@
             </div>
         </section>
 
-        <p class="status" id="status">Connecting to backend...</p>
+        <h2>Event-Loop Blocker Monitoring</h2>
+
+        <section class="metrics">
+            <div class="card">
+                <h2>Total Blockers</h2>
+                <div class="value" id="blocker-count">0</div>
+                <p>Detected event-loop delays</p>
+            </div>
+
+            <div class="card">
+                <h2>Latest Blocker Delay</h2>
+                <div class="value" id="blocker-delay">-- ms</div>
+                <p>Most recently detected delay</p>
+            </div>
+
+            <div class="card">
+                <h2>Detection Threshold</h2>
+                <div class="value" id="threshold">50 ms</div>
+                <p>Delay threshold for detection</p>
+            </div>
+
+            <div class="card">
+                <h2>Monitoring Status</h2>
+                <div class="value monitor-status" id="monitor-status">Checking...</div>
+                <p>Event-loop monitoring state</p>
+            </div>
+        </section>
+
+        <div class="controls">
+            <button id="start-btn" onclick="startMonitoring()">
+                Start Monitoring
+            </button>
+
+            <button id="stop-btn" onclick="stopMonitoring()">
+                Stop Monitoring
+            </button>
+        </div>
+
+        <p class="status" id="status">
+            Connecting to backend...
+        </p>
     </main>
 
     <script>
@@ -132,19 +208,127 @@
                 document.getElementById("available-ram").textContent =
                     data.available_ram_mb.toLocaleString() + " MB";
 
-                document.getElementById("status").textContent =
-                    "Live system metrics updating every 2 seconds.";
-
             } catch (error) {
-                console.error("Dashboard error:", error);
-
+                console.error("Metrics error:", error);
                 document.getElementById("status").textContent =
-                    "Unable to connect to backend.";
+                    "Unable to fetch system metrics.";
             }
         }
 
-        updateMetrics();
-        setInterval(updateMetrics, 2000);
+        async function updateBlockers() {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:8003/blockers"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to fetch blockers");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("blocker-count").textContent =
+                    data.total_blockers;
+
+                document.getElementById("threshold").textContent =
+                    data.threshold_ms + " ms";
+
+                if (data.blockers.length > 0) {
+                    const latest = data.blockers[data.blockers.length - 1];
+
+                    document.getElementById("blocker-delay").textContent =
+                        Number(latest.delay_ms).toFixed(2) + " ms";
+                } else {
+                    document.getElementById("blocker-delay").textContent =
+                        "0 ms";
+                }
+
+            } catch (error) {
+                console.error("Blocker error:", error);
+            }
+        }
+
+        async function updateMonitorStatus() {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:8003/monitor/status"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to fetch monitoring status");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("monitor-status").textContent =
+                    data.status ?? (data.running ? "Running" : "Stopped");
+
+            } catch (error) {
+                console.error("Monitor status error:", error);
+                document.getElementById("monitor-status").textContent =
+                    "Unavailable";
+            }
+        }
+
+        async function startMonitoring() {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:8003/monitor/start",
+                    { method: "POST" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to start monitoring");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("status").textContent =
+                    data.message;
+
+                await updateMonitorStatus();
+
+            } catch (error) {
+                document.getElementById("status").textContent =
+                    "Failed to start monitoring.";
+                console.error(error);
+            }
+        }
+
+        async function stopMonitoring() {
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:8003/monitor/stop",
+                    { method: "POST" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to stop monitoring");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("status").textContent =
+                    data.message;
+
+                await updateMonitorStatus();
+
+            } catch (error) {
+                document.getElementById("status").textContent =
+                    "Failed to stop monitoring.";
+                console.error(error);
+            }
+        }
+
+        async function updateDashboard() {
+            await Promise.all([
+                updateMetrics(),
+                updateBlockers(),
+                updateMonitorStatus()
+            ]);
+        }
+
+        updateDashboard();
+        setInterval(updateDashboard, 2000);
     </script>
 </body>
-</html>
