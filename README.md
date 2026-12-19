@@ -1,269 +1,67 @@
-# TachyonPulse
+# TachyonPulse 🚀
 ### Zero-Overhead Production Async & Thread Profiler
 
-**Infotact Solutions – Internship Project**
+**An external Python performance monitoring and profiling system built with Python 3.15, FastAPI and Tachyon sampling profiler.**
 
-| Project Information | Details |
+TachyonPulse is an observability and performance profiling project developed as part of the **Infotact Solutions Project Program**.
+
+The project aims to help developers identify CPU-intensive functions, memory usage, event-loop blocking, thread-level performance issues and application bottlenecks in running Python applications.
+
+The long-term objective is to develop a production-oriented profiler capable of attaching to running Python processes, collecting profiling data and presenting performance insights through an interactive dashboard.
+
+> **Development status:** In Progress  
+> **Project started:** 10 December 2026  
+> **Latest progress update:** 20 December 2026
+
+---
+
+## 1. Project Objectives
+
+The main objectives of TachyonPulse are:
+
+- Attach a profiler to an already-running Python process using its PID.
+- Collect statistical profiling samples using Python 3.15 profiling capabilities.
+- Analyse CPU-intensive functions and application bottlenecks.
+- Monitor system CPU and RAM usage.
+- Detect event-loop blocking in asynchronous applications.
+- Support profiling of asynchronous workloads and multiple threads.
+- Generate flamegraph visualisations.
+- Compare performance snapshots and identify regressions.
+- Provide live monitoring through a WebSocket-connected dashboard.
+- Generate diagnostic reports for performance investigations.
+
+---
+
+## 2. Technology Stack
+
+| Component | Technology |
 |---|---|
-| Project Name | TachyonPulse |
-| Domain | Observability, APM & Interpreter Internals |
-| Project Start Date | 10 December 2026 |
-| Progress Updated Through | 19 December 2026 |
-| Development Language | Python 3.15 |
-| Backend Framework | FastAPI |
-| Frontend | HTML, CSS, JavaScript (current prototype) |
-| Profiling Engine | Python 3.15 Tachyon Sampling Profiler |
-| Repository | https://github.com/casparrrkundu-source/infotact-project |
+| Programming language | Python 3.15 |
+| Profiling engine | Python Tachyon sampling profiler |
+| Backend framework | FastAPI |
+| API server | Uvicorn |
+| System monitoring | psutil |
+| Frontend | HTML, CSS, JavaScript |
+| Advanced dashboard (planned) | React |
+| Flamegraph visualisation (planned) | D3-Flamegraph |
+| Real-time communication (planned) | WebSocket |
+| Version control | Git and GitHub |
 
 ---
 
-## 1. Project Overview
-
-TachyonPulse is an experimental Python performance monitoring and profiling system being developed as part of the Infotact Solutions internship project.
-
-The objective is to build a lightweight diagnostic tool capable of attaching to running Python processes, collecting performance information, detecting event-loop delays, analysing thread and asynchronous execution, and presenting profiling information through an interactive dashboard.
-
-Traditional profiling approaches can introduce performance overhead and may require modifications to the target application. TachyonPulse aims to investigate external profiling using Python 3.15's Tachyon sampling profiler, enabling diagnostics without modifying the target application's source code.
-
-The final system is intended to provide functionality similar to a lightweight self-hosted APM and profiling platform.
-
-**Important:** Zero-overhead operation and production-level performance have not yet been demonstrated. These remain performance goals that must be verified through benchmarking.
-
----
-
-## 2. Main Project Objectives
-
-The project follows the official Infotact TachyonPulse project brief.
-
-The primary objectives are:
-
-1. External attachment to running Python processes using their Process IDs (PIDs).
-2. High-frequency statistical profiling using Python 3.15 Tachyon.
-3. Collection of asynchronous task and coroutine execution information.
-4. Operating-system thread stack inspection.
-5. Event-loop blocker detection using Python monitoring capabilities.
-6. Flamegraph generation and performance analysis.
-7. Before-and-after profiling comparison.
-8. Real-time performance visualization through a web dashboard.
-9. WebSocket-based live profiling updates.
-10. Automatic diagnostic snapshots for hung processes.
-
----
-
-## 3. Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python 3.15 | Core development language |
-| FastAPI | Backend API framework |
-| Uvicorn | Backend application server |
-| Tachyon Sampling Profiler | External Python process profiling |
-| asyncio | Asynchronous execution and monitoring |
-| sys.monitoring | Planned precise blocker instrumentation |
-| psutil | System CPU and RAM monitoring |
-| HTML | Dashboard structure |
-| CSS | Dashboard styling |
-| JavaScript | Dashboard functionality and API integration |
-| React | Planned frontend modernization |
-| D3-Flamegraph | Planned interactive flamegraph visualization |
-| WebSockets | Planned real-time profiling updates |
-| Git & GitHub | Version control and project management |
-| VS Code | Development environment |
-
----
-
-## 4. Development Progress: 10–19 December 2026
-
-### Phase 1 – Project Setup and Backend Development
-
-**Status: Basic implementation completed**
-
-Work completed:
-
-- Created the TachyonPulse project repository.
-- Configured the Python development environment.
-- Set up a Python virtual environment.
-- Installed FastAPI and Uvicorn.
-- Created the backend application structure.
-- Implemented the initial FastAPI application.
-- Configured API routes and backend connectivity.
-- Tested the application using the FastAPI Swagger interface.
-
-### Phase 2 – Target Workload Simulation
-
-**Status: Basic simulator implemented**
-
-Implemented API endpoints:
-
-| Endpoint | Function |
-|---|---|
-| `/simulate/cpu` | Generates controlled CPU workload |
-| `/simulate/memory` | Simulates memory allocation |
-| `/simulate/memory/clear` | Clears simulated memory allocations |
-| `/simulate/block` | Introduces a controlled blocking delay |
-
-These endpoints provide basic workloads for monitoring and blocker detection tests.
-
-Further expansion into concurrent asynchronous tasks, multiple threads, background workers and longer-running workloads remains necessary.
-
-### Phase 3 – Event-Loop Blocker Monitoring
-
-**Status: Basic detection implemented and tested**
-
-Implemented:
-
-- Event-loop lag monitoring using asyncio.
-- Configurable detection threshold of 50 milliseconds.
-- Blocker recording and timestamp generation.
-- API endpoint for retrieving blocker information.
-- Monitoring start and stop controls.
-- Dashboard display of blocker count and latest delay.
-
-Important implementation details:
-
-- Current implementation uses an asyncio monitoring loop.
-- It detects event-loop delays.
-- It has successfully detected a controlled blocking workload of approximately 200 milliseconds.
-- Exact coroutine/function attribution is not implemented yet.
-- The required `sys.monitoring`-based implementation remains pending.
-
-### Phase 4 – System Resource Monitoring
-
-**Status: Implemented and tested**
-
-Implemented using the `psutil` Python library.
-
-The system monitoring API provides:
-
-- CPU utilization percentage.
-- RAM utilization percentage.
-- Total system RAM.
-- Available system RAM.
-
-API endpoint:
-
-`GET /system/metrics`
-
-The dashboard retrieves and displays system metrics through the backend API.
-
-### Phase 5 – Tachyon External PID Profiling
-
-**Status: Manual external attachment successfully tested**
-
-Python environment verified:
-
-`Python 3.15.3`
-
-The installed profiling module was inspected using:
-
-`python -m profiling.sampling --help`
-
-The available profiling commands included:
-
-- `run`
-- `attach`
-- `dump`
-- `replay`
-
-A separate Python workload process was created to test external attachment.
-
-The test workload performs repeated CPU calculations through a function named `calculate_workload()`.
-
-Successful profiling command:
-
-`python -m profiling.sampling attach PID -d 5 --all-threads --flamegraph -o tachyon_test_profile.html`
-
-The actual child interpreter PID was identified before attaching.
-
-**Recorded test results:**
-
-| Measurement | Result |
-|---|---|
-| Target Process | Separate Python interpreter |
-| Profiling Duration | 5 seconds |
-| Samples Captured | 5,000 |
-| Sampling Rate | 999.99 samples/second |
-| Error Rate | 0.00 |
-| Root Functions | 2 |
-| Total Samples | 5,000 |
-| Unique Strings | 24 |
-| Output | HTML Flamegraph |
-
-The generated HTML flamegraph was opened and inspected successfully.
-
-Function-level information, including `calculate_workload`, total time, self-time percentage and source-code information, was visible.
-
-This demonstrates a successful manual external attachment test. Integration into a custom TachyonPulse CLI wrapper is the next development task.
-
-### Phase 6 – Frontend Monitoring Dashboard
-
-**Status: Basic dashboard implemented and tested**
-
-A dark-themed TachyonPulse dashboard was created using HTML, CSS and JavaScript.
-
-Current dashboard functionality:
-
-**System Monitoring Cards**
-
-- CPU Usage
-- RAM Usage
-- Total RAM
-- Available RAM
-
-**Event-Loop Monitoring Cards**
-
-- Total Blockers
-- Latest Blocker Delay
-- Detection Threshold
-- Monitoring Status
-
-**Monitoring Controls**
-
-- Start Monitoring
-- Stop Monitoring
-
-The dashboard communicates with the FastAPI backend using HTTP requests.
-
-System metrics and blocker information are refreshed at a two-second interval.
-
-The monitoring start/stop functionality has been tested successfully.
-
-The dashboard currently uses a basic HTML/CSS/JavaScript implementation. The official React and D3-Flamegraph requirements are still pending.
-
----
-
-## 5. Evidence Collected
-
-The following evidence has been saved and committed to the GitHub repository.
-
-Location:
-
-`evidence/01_external_attach/`
-
-| Evidence File | Description |
-|---|---|
-| `calculate_workload_flamegraph.html` | Generated interactive HTML flamegraph |
-| `calculate_workload_flamegraph.png` | Flamegraph screenshot |
-| `sampling_results.png` | Sampling statistics |
-| `tachyon_attach_success.png` | Successful external attachment command and output |
-
-These files document the successful manual Tachyon external profiling test.
-
-Additional screenshots, raw profiling outputs, benchmark reports and demonstration recordings will be added as the remaining modules are implemented and tested.
-
----
-
-## 6. Current Project Structure
+## 3. Project Structure
 
 ```text
-infotact-project/
+TachyonPulse/
 │
 ├── backend/
-│   └── app/
-│       ├── main.py
-│       ├── simulator.py
-│       ├── blocker_detector.py
-│       └── system_monitor.py
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── simulator.py
+│   │   ├── blocker_detector.py
+│   │   └── system_monitor.py
+│   │
+│   └── tachyon_cli.py
 │
 ├── frontend/
 │   ├── index.html
@@ -271,316 +69,333 @@ infotact-project/
 │
 ├── evidence/
 │   ├── 01_external_attach/
-│   │   ├── calculate_workload_flamegraph.html
-│   │   ├── calculate_workload_flamegraph.png
-│   │   ├── sampling_results.png
-│   │   └── tachyon_attach_success.png
-│   │
 │   ├── 02_system_monitoring/
 │   ├── 03_blocker_detection/
 │   └── 10_final_demo/
 │
 ├── .gitignore
-├── README.md
-└── tachyonpulse_profile.html
+└── README.md
 ```
 
-The root-level profiling report is a local generated file and is not currently part of the committed evidence package.
+Additional directories and modules will be added as development progresses.
 
 ---
 
-## 7. Backend API Endpoints
+## 4. Features Implemented
+
+The following features have been developed as of 20 December 2026.
+
+### A. FastAPI Backend
+
+- Created the FastAPI application.
+- Implemented basic application health checking.
+- Added API endpoints for monitoring and workload simulation.
+- Configured CORS for frontend communication.
+
+### B. Workload Simulator
+
+Implemented simulation endpoints for:
+
+- CPU-intensive workloads.
+- Memory-intensive workloads.
+- Event-loop blocking workloads.
+- Memory clearing.
+
+These endpoints help generate controlled workloads for profiling and testing.
+
+### C. System Monitoring
+
+Implemented CPU and RAM monitoring using `psutil`.
+
+The monitoring API provides:
+
+- CPU usage percentage.
+- RAM usage percentage.
+- Total system RAM.
+- Available system RAM.
+
+**API endpoint:**
+
+`GET /system/metrics`
+
+### D. Event-Loop Blocker Detection Foundation
+
+Implemented a basic event-loop lag detection mechanism.
+
+Current capabilities:
+
+- Configurable detection threshold.
+- Monitoring start and stop controls.
+- Blocker count and delay information.
+- API-based blocker status retrieval.
+
+The current implementation detects event-loop delays. Exact coroutine-level attribution using `sys.monitoring` is still pending.
+
+### E. Basic Monitoring Dashboard
+
+Created a dark-themed TachyonPulse dashboard using HTML, CSS and JavaScript.
+
+Current dashboard features:
+
+- CPU usage display.
+- RAM usage display.
+- Total and available RAM.
+- Event-loop blocker count.
+- Latest blocker delay.
+- Detection threshold.
+- Monitoring status.
+- Start and stop monitoring controls.
+- Automatic metric refresh.
+
+The current dashboard is a functional HTML/CSS/JavaScript foundation. React and D3-Flamegraph integration remain planned.
+
+### F. External Tachyon Profiling
+
+Verified the Python 3.15 Tachyon sampling profiler against a running Python process.
+
+Successfully tested external PID attachment and HTML flamegraph generation.
+
+### G. Custom TachyonPulse CLI
+
+Created:
+
+`backend/tachyon_cli.py`
+
+The custom command-line interface provides:
+
+- External process attachment by PID.
+- Process existence validation.
+- Configurable profiling duration.
+- Configurable sampling rate.
+- All-thread profiling option.
+- Async-aware profiling option.
+- HTML flamegraph output.
+- Profiling execution status and error handling.
+
+**Example command:**
+
+```powershell
+.\.venv\Scripts\python.exe backend\tachyon_cli.py attach 25232 --duration 5 --rate 1000 --all-threads
+```
+
+**Successful test results — 20 December 2026:**
+
+| Metric | Result |
+|---|---:|
+| Target PID | 25232 |
+| Profiling duration | 5 seconds |
+| Configured sampling rate | 1000 Hz |
+| Captured samples | 5,000 |
+| Actual sampling rate | 999.94 samples/sec |
+| Reported error rate | 0.00 |
+| Flamegraph root functions | 2 |
+| Unique strings | 24 |
+
+Generated profiling report:
+
+`evidence/01_external_attach/cli_flamegraph_25232.html`
+
+The HTML flamegraph was successfully generated, verified and opened in a browser.
+
+**Note:** The async-aware CLI option has been implemented but still requires a dedicated async workload test.
+
+---
+
+## 5. API Endpoints
+
+The current backend includes the following endpoints:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/` | Application information |
+| GET | `/` | Application welcome and status |
 | GET | `/health` | Backend health check |
-| GET | `/system/metrics` | System CPU and RAM metrics |
-| GET | `/blockers` | Event-loop blocker information |
-| GET | `/monitor/status` | Monitoring status |
+| GET | `/system/metrics` | CPU and RAM metrics |
+| GET | `/blockers` | Retrieve blocker information |
 | POST | `/monitor/start` | Start blocker monitoring |
 | POST | `/monitor/stop` | Stop blocker monitoring |
-| GET | `/simulate/cpu` | CPU workload simulation |
-| GET | `/simulate/memory` | Memory workload simulation |
+| GET | `/monitor/status` | Retrieve monitoring status |
+| GET | `/simulate/cpu` | Simulate CPU workload |
+| GET | `/simulate/memory` | Simulate memory workload |
 | POST | `/simulate/memory/clear` | Clear simulated memory |
-| GET | `/simulate/block` | Controlled event-loop blocking |
+| GET | `/simulate/block` | Simulate event-loop blocking |
 
-Interactive API documentation:
+API documentation is available through FastAPI Swagger UI at:
 
 `http://127.0.0.1:8003/docs`
 
 ---
 
-## 8. How to Run the Current Project
+## 6. Running the Project
 
 ### Requirements
 
-- Windows
 - Python 3.15
-- VS Code
+- Windows PowerShell or a compatible terminal
 - Git
-- Project dependencies installed in `.venv`
+- Required Python packages
 
-### Step 1 – Clone the Repository
+### Step 1: Clone the repository
 
-```bash
+```powershell
 git clone https://github.com/casparrrkundu-source/infotact-project.git
 cd infotact-project
 ```
 
-### Step 2 – Start the Backend
+### Step 2: Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+### Step 3: Install backend dependencies
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install fastapi uvicorn psutil
+```
+
+### Step 4: Start the backend
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --port 8003
 ```
 
-Backend address:
+### Step 5: Start the frontend
 
-`http://127.0.0.1:8003`
-
-API documentation:
-
-`http://127.0.0.1:8003/docs`
-
-### Step 3 – Start the Frontend
-
-Open another terminal and run:
+Open another PowerShell terminal:
 
 ```powershell
 .\.venv\Scripts\python.exe -m http.server 5500 --directory frontend
 ```
 
-Frontend dashboard:
+### Step 6: Open the dashboard
 
 `http://127.0.0.1:5500`
 
-Keep both terminals running while using the dashboard.
+### Step 7: Open API documentation
 
-Note: A fresh clone requires the Python dependencies to be installed in a virtual environment before running these commands. A dependency installation file and complete setup instructions will be added during final packaging.
-
----
-
-## 9. Remaining Development Work
-
-The following requirements must be implemented and tested before final submission.
-
-### A. Custom Tachyon Profiler CLI
-
-**Status: Pending – Next development task**
-
-- Build a project-owned command-line profiler wrapper.
-- Accept a target PID.
-- Accept profiling duration.
-- Validate whether the process exists.
-- Support profiling options.
-- Handle invalid PIDs and attachment failures.
-- Generate and save profiling output.
-- Provide understandable error messages.
-
-### B. Async-Aware Profiling
-
-**Status: Pending**
-
-- Create a known asynchronous workload.
-- Capture async-aware profiling samples.
-- Investigate coroutine await-chain reconstruction.
-- Verify whether async task trees are represented correctly.
-- Save and inspect profiling reports.
-- Collect repeatable evidence.
-
-### C. Multithread Profiling
-
-**Status: Pending**
-
-- Create a multithreaded target workload.
-- Capture OS thread stack information.
-- Investigate all-thread profiling and thread dumps.
-- Verify thread-level output.
-- Save diagnostic reports and screenshots.
-
-### D. Improved Event-Loop Blocker Detection
-
-**Status: Partially completed**
-
-- Investigate and implement the required `sys.monitoring` approach.
-- Identify the responsible coroutine or function.
-- Test blocking operations around the 50 ms threshold.
-- Test against an unmodified target application.
-- Validate false positives and repeatability.
-- Save blocker detection evidence.
-
-### E. React and D3-Flamegraph Dashboard
-
-**Status: Pending**
-
-- Create the React frontend structure.
-- Integrate D3-Flamegraph.
-- Load static folded stack profiles.
-- Display interactive flamegraphs.
-- Add function-level inspection and navigation.
-
-### F. Performance Differential Analysis
-
-**Status: Pending**
-
-- Implement profiling snapshot storage.
-- Capture before-and-after profiling data.
-- Compare function-level performance.
-- Identify CPU-time regressions.
-- Generate differential flamegraph output.
-- Investigate the Python and Rust compiler component specified in the brief.
-
-### G. WebSocket Live Profiling
-
-**Status: Pending**
-
-- Implement backend WebSocket endpoints.
-- Stream profiling information.
-- Connect the React dashboard.
-- Refresh live flamegraph data every two seconds.
-- Verify update timing and stability.
-
-### H. Hung-Process Detection and Diagnostic Snapshots
-
-**Status: Pending**
-
-- Implement target health-check timeout detection.
-- Trigger automatic diagnostic snapshots.
-- Capture thread and coroutine tracebacks.
-- Save diagnostic output to files.
-- Test controlled hung-process scenarios.
-
-### I. Dashboard Improvements
-
-**Status: Partially completed**
-
-- Add search filtering.
-- Add event-loop blocker alerts.
-- Add diagnostic information panels.
-- Implement exportable HTML performance reports.
-- Improve dashboard integration and usability.
-
-### J. Performance Benchmarking
-
-**Status: Pending**
-
-- Run the same target workload without TachyonPulse.
-- Run the same workload with TachyonPulse attached.
-- Measure throughput and latency.
-- Record testing conditions.
-- Calculate performance degradation.
-- Verify the official target of less than 2% throughput degradation.
-
-No claim of meeting this performance target will be made until the benchmark has been completed.
-
-### K. Final Documentation and Packaging
-
-**Status: Pending**
-
-- Update project architecture documentation.
-- Finalize installation and execution instructions.
-- Organize screenshots and profiling reports.
-- Add benchmark results.
-- Prepare a complete demonstration script.
-- Prepare the final internship project presentation and demonstration.
+`http://127.0.0.1:8003/docs`
 
 ---
 
-## 10. Proposed Remaining Development Schedule
+## 7. Evidence and Testing
 
-**Project start: 10 December 2026**
+Testing evidence is maintained inside the `evidence/` directory.
 
-The schedule below continues from the work already completed. It does not restart the project from Day 1.
+Current evidence includes:
 
-| Date | Planned Development |
+- External PID attachment screenshots.
+- Tachyon profiler help and CLI screenshots.
+- Invalid PID validation screenshots.
+- Successful custom CLI execution.
+- Generated HTML flamegraph.
+- Flamegraph visualisation screenshots.
+
+Additional evidence will be collected during each new implementation and testing milestone.
+
+---
+
+## 8. Remaining Work and Development Roadmap
+
+The following tasks remain to fulfil the complete Infotact project requirements.
+
+### Phase 1: Advanced Profiling
+
+- [ ] Validate async-aware profiling with real asyncio workloads.
+- [ ] Reconstruct asynchronous coroutine and await chains.
+- [ ] Implement and validate multithread profiling.
+- [ ] Collect and analyse OS thread stack information.
+- [ ] Improve event-loop blocker detection.
+- [ ] Investigate exact blocking coroutine/function attribution using `sys.monitoring`.
+
+### Phase 2: Advanced Dashboard
+
+- [ ] Integrate React frontend.
+- [ ] Integrate D3-Flamegraph.
+- [ ] Display static folded profiling data.
+- [ ] Add interactive flamegraph navigation.
+- [ ] Connect profiler output to the dashboard.
+
+### Phase 3: Differential Profiling
+
+- [ ] Capture baseline and comparison snapshots.
+- [ ] Implement differential flamegraph generation.
+- [ ] Identify performance regressions.
+- [ ] Highlight changes in function execution costs.
+
+### Phase 4: Real-Time Monitoring
+
+- [ ] Implement WebSocket communication.
+- [ ] Stream live profiling information.
+- [ ] Target flamegraph refresh intervals of 2 seconds.
+- [ ] Add real-time blocker notifications.
+
+### Phase 5: Hung-Process Diagnostics
+
+- [ ] Implement health-check timeout detection.
+- [ ] Capture diagnostic thread snapshots.
+- [ ] Collect coroutine diagnostic information where supported.
+- [ ] Save diagnostic reports for investigation.
+
+### Phase 6: Benchmarking and Final Packaging
+
+- [ ] Benchmark target application performance with and without profiling.
+- [ ] Measure profiling overhead.
+- [ ] Evaluate the Infotact target of less than 2% throughput degradation.
+- [ ] Complete integration testing.
+- [ ] Add dashboard search and blocker alerts.
+- [ ] Implement exportable HTML reports.
+- [ ] Prepare final project documentation and demonstration.
+
+---
+
+## 9. Development Timeline
+
+| Period | Planned work |
 |---|---|
-| 20 Dec | Build custom Tachyon profiler CLI wrapper |
-| 21 Dec | PID validation, options, error handling and CLI tests |
-| 22 Dec | Async-aware profiling and coroutine stack investigation |
-| 23 Dec | OS thread profiling and stack dump implementation |
-| 24 Dec | React dashboard scaffold and D3-Flamegraph integration |
-| 25 Dec | Static folded profile visualization |
-| 26 Dec | Profiling snapshot storage and metadata |
-| 27 Dec | Differential profile comparison engine |
-| 28 Dec | Regression highlighting and differential flamegraph |
-| 29 Dec | Backend WebSocket profiling stream |
-| 30 Dec | Live dashboard updates at two-second intervals |
-| 31 Dec | Target health-check timeout detection |
-| 1 Jan | Automatic hung-process diagnostic snapshots |
-| 2 Jan | Thread and coroutine traceback saving |
-| 3 Jan | Dashboard search and blocker alerts |
-| 4 Jan | Exportable HTML performance reports |
-| 5 Jan | Integration testing, blocker testing and overhead benchmarking |
-| 6 Jan | Final documentation, evidence, GitHub cleanup and demonstration |
-| 7 Jan | Provisional buffer for final review and submission, if permitted |
+| 10–19 December 2026 | Initial backend, simulator, monitoring and external profiling foundation |
+| 20–21 December | Custom profiling CLI and validation |
+| 22 December | Async profiling |
+| 23 December | Multithread profiling |
+| 24–30 December | React/D3 dashboard, differential analysis and WebSocket streaming |
+| 31 December–4 January | Hung-process diagnostics and reporting |
+| 5–6 January | Benchmarking, integration and final packaging |
 
-**Deadline note:** 6 January 2027 is a proposed planning target, not a confirmed Infotact submission deadline. The exact designated submission date must be confirmed with Infotact Solutions.
+*This is the proposed development schedule, not a confirmed official submission deadline.*
 
 ---
 
-## 11. Acceptance Checklist
+## 10. Current Project Status
 
-A feature is considered fully complete only after implementation, repeatable testing and evidence collection.
+**Completed foundations:**
+- FastAPI backend.
+- Workload simulation.
+- Basic system monitoring.
+- Basic event-loop lag detection.
+- Initial monitoring dashboard.
+- External Tachyon profiling test.
+- Custom TachyonPulse CLI.
+- Profiling evidence and GitHub updates.
 
-| Official Acceptance Requirement | Current Status |
-|---|---|
-| External PID attachment | Basic manual test completed |
-| Custom Tachyon CLI wrapper | Pending |
-| Raw stack/profile capture integration | Partial |
-| Async-aware coroutine profiling | Pending |
-| OS thread stack capture | Pending |
-| Event-loop blocker detection | Basic lag detection completed |
-| Exact blocker attribution | Pending |
-| React dashboard | Pending |
-| D3-Flamegraph integration | Pending |
-| Static folded profile visualization | Pending |
-| Under-2% overhead benchmark | Pending |
-| Hidden 50 ms blocker test without target-code changes | Pending |
-| Differential profiling | Pending |
-| WebSocket live streaming | Pending |
-| Two-second live flamegraph refresh | Pending |
-| Hung-process automatic snapshots | Pending |
-| Full diagnostic traceback saving | Pending |
-| Dashboard search and alerts | Partial |
-| Exportable HTML performance reports | Pending |
-| Final documentation and demonstration | Pending |
+**Currently in progress:**
+- Async-aware profiling validation.
+- Advanced profiler functionality.
+- React/D3 dashboard development.
+- Differential and real-time profiling.
+
+The project is under active development. Features will be marked complete only after implementation, testing and evidence collection.
 
 ---
 
-## 12. GitHub Repository
+## 11. Repository
 
-**Repository:**  
+**GitHub:**  
 https://github.com/casparrrkundu-source/infotact-project
 
-The repository contains the backend implementation, frontend dashboard, workload simulator and collected external profiling evidence.
-
-Latest development commit as of 19 December 2026:
-
-`a0a3b90 – Add Tachyon external profiling evidence and dashboard updates`
-
-GitHub will be updated regularly as new features are implemented and tested.
+**Project:** TachyonPulse  
+**Organisation:** Infotact Solutions  
+**Domain:** Observability, APM & Interpreter Internals  
+**Language:** Python 3.15
 
 ---
 
-## 13. Final Project Goal
-
-The final objective is to develop TachyonPulse into a lightweight Python production diagnostics platform that can:
-
-- Attach externally to running Python processes.
-- Profile asynchronous and multithreaded applications.
-- Detect and attribute event-loop blocking.
-- Generate interactive flamegraphs.
-- Compare profiling snapshots and identify regressions.
-- Stream live performance data.
-- Capture diagnostic information from hung processes.
-- Present performance information through a modern web dashboard.
-
-The project will be evaluated against the official Infotact acceptance requirements, with implementation, testing and evidence collected for each major feature.
-
-**Current development phase:** External profiling integration and expansion of the profiling engine.
-
-**Next development session:** 20 December 2026 – Custom Tachyon Profiler CLI Wrapper.
-
----
-
-*Project developed as part of the Infotact Solutions internship program.*
+*Built as part of the Infotact Solutions project program. Development and testing are ongoing.*
