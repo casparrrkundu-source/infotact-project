@@ -8,7 +8,6 @@ The long-term objective is to build a production-oriented profiling and monitori
 
 **Current development status:** Core backend and initial profiling experiments completed. Advanced integration and dashboard features are in progress.
 
-**Target submission date:** 7 January 2027.
 
 ---
 
