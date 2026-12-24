@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
 
 from .simulator import router as simulator_router
-from .blocker_detector import EventLoopBlockerDetector
+from .blocker_detector_integrated import EventLoopBlockerDetector
 from .system_monitor import get_system_metrics
 app = FastAPI(
     title="TachyonPulse",
