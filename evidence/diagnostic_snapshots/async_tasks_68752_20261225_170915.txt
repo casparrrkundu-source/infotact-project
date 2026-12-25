@@ -1,0 +1,32 @@
+Stack dump for PID 68752, thread 45764 (task 2320941947776; most recent call last):
+  File "<task>", in Task-1
+  File "frontend\async_profiling_test_target.py", line 37, in main
+    await asyncio.gather(
+  File "<task>", in Future-0x0000021C63420050
+  File "<task>", in Task-3
+  File "frontend\async_profiling_test_target.py", line 23, in background_task
+    await asyncio.sleep(0.5)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\tasks.py", line 732, in sleep
+    return await future
+
+Stack dump, thread 45764 (task 2320941948240; most recent call last):
+  File "<task>", in Task-1
+  File "frontend\async_profiling_test_target.py", line 37, in main
+    await asyncio.gather(
+  File "<task>", in Future-0x0000021C63420050
+  File "<task>", in Task-4
+  File "frontend\async_profiling_test_target.py", line 29, in mixed_task
+    await asyncio.sleep(0.1)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\tasks.py", line 732, in sleep
+    return await future
+
+Stack dump, thread 45764 (task 2320942782640; most recent call last):
+  File "<task>", in Task-1
+  File "frontend\async_profiling_test_target.py", line 37, in main
+    await asyncio.gather(
+  File "<task>", in Future-0x0000021C63420050
+  File "<task>", in Task-2
+  File "frontend\async_profiling_test_target.py", line 16, in fast_task
+    await asyncio.sleep(0.2)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\tasks.py", line 732, in sleep
+    return await future

@@ -1,0 +1,5 @@
+PID: 50312
+Timestamp: 20261225_170620
+Thread snapshot: evidence\diagnostic_snapshots\threads_50312_20261225_170620.txt
+Async snapshot: None
+Errors: ['async_tasks: AsyncioDebug section not available']

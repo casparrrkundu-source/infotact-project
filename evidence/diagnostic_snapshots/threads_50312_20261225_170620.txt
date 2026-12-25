@@ -1,0 +1,2 @@
+Stack dump for PID 50312, thread 63812 (main thread, idle; most recent call last):
+  File "<string>", line 1, in <module>

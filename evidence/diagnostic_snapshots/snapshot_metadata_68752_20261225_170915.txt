@@ -1,0 +1,5 @@
+PID: 68752
+Timestamp: 20261225_170915
+Thread snapshot: evidence\diagnostic_snapshots\threads_68752_20261225_170915.txt
+Async snapshot: evidence\diagnostic_snapshots\async_tasks_68752_20261225_170915.txt
+Errors: []
