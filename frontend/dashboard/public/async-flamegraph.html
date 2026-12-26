@@ -3639,6 +3639,71 @@ function togglePathDisplay() {
 // Initialization
 // ============================================================================
 
+// ============================================================================
+// TachyonPulse Live WebSocket Updates
+// ============================================================================
+
+function updateLiveFlamegraph(rawData) {
+  if (!rawData || typeof rawData !== 'object') {
+    console.warn('Invalid live flamegraph data');
+    return;
+  }
+
+  if (!Array.isArray(rawData.strings)) {
+    console.warn('Live flamegraph is missing its string table');
+    return;
+  }
+
+  stringTable = rawData.strings;
+  normalData = resolveStringIndices(rawData, rawData.strings);
+
+  if (!normalData || typeof normalData.value !== 'number') {
+    console.warn('Invalid live flamegraph root');
+    return;
+  }
+
+  initOpcodeMapping(rawData);
+
+  invertedData = null;
+  invertedElidedData = null;
+  elidedFlamegraphData = null;
+  isShowingElided = false;
+  isInverted = false;
+
+  updateToggleUI('toggle-invert', false);
+  updateToggleUI('toggle-elided', false);
+
+  currentThreadFilter = 'all';
+  initThreadFilter(normalData);
+
+  const threadFilter = document.getElementById('thread-filter');
+  if (threadFilter) {
+    threadFilter.value = 'all';
+  }
+
+  updateFlamegraphView();
+
+  console.log(
+    'Live flamegraph updated:',
+    normalData.value,
+    'samples'
+  );
+}
+
+window.addEventListener('message', function(event) {
+  if (event.source !== window.parent) {
+    return;
+  }
+
+  if (
+    !event.data ||
+    event.data.type !== 'tachyonpulse-flamegraph'
+  ) {
+    return;
+  }
+
+  updateLiveFlamegraph(event.data.data);
+});
 function initFlamegraph() {
   ensureLibraryLoaded();
   restoreUIState();

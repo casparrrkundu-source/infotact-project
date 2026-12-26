@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
 const API = 'http://127.0.0.1:8003'
@@ -10,6 +10,13 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [liveConnection, setLiveConnection] = useState('Connecting')
+  const [liveProfilerPid, setLiveProfilerPid] = useState(null)
+  const [liveSampleCount, setLiveSampleCount] = useState(0)
+  const [liveUpdatedAt, setLiveUpdatedAt] = useState('')
+
+  const flamegraphFrameRef = useRef(null)
+  const latestFlamegraphRef = useRef(null)
 
   async function fetchDashboard() {
     try {
@@ -63,6 +70,89 @@ function App() {
     }
   }
 
+  function sendLatestSnapshot() {
+    const snapshot = latestFlamegraphRef.current
+    const frame = flamegraphFrameRef.current
+
+    if (!snapshot || !frame?.contentWindow) {
+      return
+    }
+
+    frame.contentWindow.postMessage(
+      {
+        type: 'tachyonpulse-flamegraph',
+        data: snapshot,
+      },
+      window.location.origin
+    )
+  }
+
+  useEffect(() => {
+    let socket = null
+    let reconnectTimer = null
+    let stopped = false
+
+    function connectWebSocket() {
+      if (stopped) return
+
+      setLiveConnection('Connecting')
+      socket = new WebSocket('ws://127.0.0.1:8003/ws/flamegraph')
+
+      socket.onopen = () => {
+        setLiveConnection('Connected')
+      }
+
+      socket.onmessage = (event) => {
+        try {
+          const message = JSON.parse(event.data)
+
+          if (message.type !== 'flamegraph_snapshot') return
+
+          const profilerData = message.data
+
+          if (!profilerData?.available || !profilerData.flamegraph) {
+            latestFlamegraphRef.current = null
+            setLiveProfilerPid(null)
+            setLiveSampleCount(0)
+            return
+          }
+
+          const snapshot = profilerData.flamegraph
+          latestFlamegraphRef.current = snapshot
+
+          setLiveProfilerPid(profilerData.pid)
+          setLiveSampleCount(
+            typeof snapshot.value === 'number' ? snapshot.value : 0
+          )
+          setLiveUpdatedAt(new Date().toLocaleTimeString())
+
+          sendLatestSnapshot()
+        } catch (err) {
+          console.error('Invalid flamegraph WebSocket message:', err)
+        }
+      }
+
+      socket.onclose = () => {
+        if (stopped) return
+
+        setLiveConnection('Disconnected')
+        reconnectTimer = setTimeout(connectWebSocket, 2000)
+      }
+
+      socket.onerror = () => {
+        socket.close()
+      }
+    }
+
+    connectWebSocket()
+
+    return () => {
+      stopped = true
+      clearTimeout(reconnectTimer)
+
+      if (socket) socket.close()
+    }
+  }, [])
   useEffect(() => {
     fetchDashboard()
 
@@ -347,15 +437,20 @@ function App() {
               </div>
 
               <span className="event-count">
-                Sample PID: 27220
+                WebSocket: {liveConnection}
+              {' · '}PID: {liveProfilerPid ?? '--'}
+              {' · '}Samples: {liveSampleCount.toLocaleString()}
+              {' · '}Updated: {liveUpdatedAt || '--'}
               </span>
             </div>
 
             <iframe
+              ref={flamegraphFrameRef}
               title="Async profiling flamegraph"
               src="/async-flamegraph.html"
               className="flamegraph-frame"
               loading="lazy"
+              onLoad={sendLatestSnapshot}
             />
           </section>
 
