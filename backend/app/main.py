@@ -1,13 +1,15 @@
 import asyncio
+import json
 from datetime import datetime
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from .simulator import router as simulator_router
 from .blocker_detector_integrated import EventLoopBlockerDetector
 from .system_monitor import get_system_metrics
 from .live_profiler import LiveProfilerService
+from .live_snapshot_storage import LiveSnapshotStorage
 
 
 app = FastAPI(
@@ -36,6 +38,7 @@ blocker_detector = EventLoopBlockerDetector(threshold_ms=50)
 
 # Continuous external profiler
 live_profiler = LiveProfilerService()
+snapshot_storage = LiveSnapshotStorage()
 
 
 @app.get("/system/metrics")
@@ -138,6 +141,72 @@ def stop_live_profiler():
 def live_profiler_status():
     return live_profiler.get_status()
 
+
+# --------------------------------------------------
+# Live flamegraph snapshot storage API
+# --------------------------------------------------
+
+@app.post("/live-profiler/snapshot")
+def save_live_snapshot():
+    snapshot = live_profiler.get_snapshot()
+
+    if not snapshot.get("available"):
+        raise HTTPException(
+            status_code=409,
+            detail="No live profiling snapshot is available",
+        )
+
+    status = live_profiler.get_status()
+
+    try:
+        return snapshot_storage.save_snapshot(
+            snapshot=snapshot,
+            pid=snapshot["pid"],
+            started_at=status["started_at"],
+            sample_count=status["samples"],
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except OSError as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not save snapshot: {exc}",
+        ) from exc
+
+
+@app.get("/live-profiler/snapshots")
+def list_live_snapshots():
+    try:
+        return {
+            "total": len(snapshot_storage.list_snapshots()),
+            "snapshots": snapshot_storage.list_snapshots(),
+        }
+    except OSError as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not list snapshots: {exc}",
+        ) from exc
+
+
+@app.get("/live-profiler/snapshots/{snapshot_id}")
+def retrieve_live_snapshot(snapshot_id: str):
+    try:
+        snapshot = snapshot_storage.get_snapshot(snapshot_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not read snapshot: {exc}",
+        ) from exc
+
+    if snapshot is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Snapshot not found",
+        )
+
+    return snapshot
 
 # --------------------------------------------------
 # WebSocket flamegraph streaming

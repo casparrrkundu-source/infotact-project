@@ -2,7 +2,7 @@
 
 **TachyonPulse** is a Python performance monitoring and profiling system developed for the **Infotact Solutions** project. It is designed to inspect running Python applications, profile asynchronous and multithreaded workloads, identify event-loop blocking operations, and present profiling information through a live web dashboard.
 
-> **Project status (26 December 2026):** Core external sampling, async profiling, controlled blocker detection, diagnostic snapshots, React dashboard integration, D3 flamegraph display, WebSocket streaming, and two-second live flamegraph refresh have been implemented and tested. Differential profiling, hidden-blocker acceptance testing, automated hung-process snapshots, the under-2% overhead benchmark, and several dashboard features remain outstanding.
+> **Project status (27 December 2026):** Core external sampling, async profiling, controlled blocker detection, diagnostic snapshots, React dashboard integration, D3 flamegraph display, WebSocket streaming, two-second live flamegraph refresh, and live-profiler snapshot storage and retrieval have been implemented and tested. Differential profiling, hidden-blocker acceptance testing, automated hung-process snapshots, the under-2% overhead benchmark, and several dashboard features remain outstanding.
 
 **Submission target:** 7 January 2027  
 **Organisation:** Infotact Solutions  
@@ -99,7 +99,7 @@ The backend sends snapshots every two seconds. Live dashboard testing confirmed 
 
 ## 4. Infotact acceptance checklist
 
-Status is based on implementation and validation completed by **26 December 2026**.
+Status is based on implementation and validation completed by **27 December 2026**.
 
 **Status definitions**
 
@@ -133,8 +133,9 @@ Status is based on implementation and validation completed by **26 December 2026
 | 22 | HTML export | **Pending** | Dashboard/report export acceptance remains. |
 | 23 | README and architecture documentation | **Partial** | This README is being updated; a complete architecture document and final verified run/submission documentation remain. |
 | 24 | Benchmarks and demo materials | **Partial** | Profiling reports, screenshots and logs exist; formal overhead benchmarks and final demonstration package remain. |
+| 25 | Live-profiler snapshot storage and retrieval | **Complete - validated** | Saved, listed and retrieved a live flamegraph snapshot through the API; metadata and JSON persistence verified; 14 automated tests passed and evidence recorded. |
 
-**Current checklist count: 8 complete, 6 partial, 10 pending (24 total).** These counts reflect the acceptance status, not the number of source files or commits.
+**Current checklist count: 9 complete, 6 partial, 10 pending (25 total).** These counts reflect the acceptance status, not the number of source files or commits.
 
 ---
 
@@ -232,9 +233,36 @@ The live WebSocket flamegraph work was committed and pushed to `main`:
 
 ---
 
+### 5.9 Live-profiler snapshot storage and retrieval
+
+- Added `backend/app/live_snapshot_storage.py` for persistent JSON snapshot storage.
+- Added snapshot metadata: snapshot ID, target PID, capture timestamp, session start time and sample count.
+- Added atomic JSON file saving and snapshot listing and retrieval.
+- Added `POST /live-profiler/snapshot` to save the current live flamegraph.
+- Added `GET /live-profiler/snapshots` to list saved snapshots.
+- Added `GET /live-profiler/snapshots/{snapshot_id}` to retrieve a saved snapshot.
+- Verified a real profiling session against target PID `65432`.
+- Saved and retrieved snapshot `snapshot_20261227T131040_951f42804138`.
+- Verified 76,053 samples, valid JSON persistence, 59 string entries and one thread entry.
+- Passed 8 storage tests and 6 API route tests.
+- Python syntax validation and `git diff --check` completed.
+
+Evidence: `evidence/08_snapshot_storage/`
+
+Implementation and live API validation are complete. This manual snapshot workflow does not yet implement automatic snapshots triggered by a health-check timeout.
+
+---
+
 ## 6. Project structure
 
 The following is a high-level map of the current project. Evidence and test files may expand as development continues.
+
+Additional snapshot-storage files:
+
+- `backend/app/live_snapshot_storage.py`
+- `backend/test_live_snapshot_storage.py`
+- `backend/test_live_snapshot_api.py`
+- `evidence/08_snapshot_storage/`
 
 ```text
 TachyonPulse/
@@ -379,6 +407,9 @@ Use a valid PID belonging to a running Python process. The CLI supports configur
 | POST | `/live-profiler/start?pid=<PID>` | Start external profiling for a target PID |
 | POST | `/live-profiler/stop` | Stop the live profiler |
 | GET | `/live-profiler/status` | Live-profiler status and sample count |
+| POST | `/live-profiler/snapshot` | Save the current live flamegraph and metadata |
+| GET | `/live-profiler/snapshots` | List saved live-profiler snapshots |
+| GET | `/live-profiler/snapshots/{snapshot_id}` | Retrieve a saved snapshot and its flamegraph |
 | WebSocket | `/ws/flamegraph` | Stream flamegraph snapshots every two seconds |
 
 The workload simulator also exposes the routes registered by `backend/app/simulator.py`; use the interactive API documentation at `/docs` for the current request schemas.

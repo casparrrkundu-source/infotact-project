@@ -12,3 +12,4 @@ __pycache__/
 .venv/
 venv/
 tachyonpulse_profile.html
+/data/live_snapshots/
