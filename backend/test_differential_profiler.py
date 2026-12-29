@@ -98,6 +98,7 @@ class TestDifferentialProfiler(unittest.TestCase):
             16.6667,
             places=3,
         )
+
     def test_metadata_sampling_counts(self):
         before = make_snapshot([("worker", 10)])
         after = make_snapshot([("worker", 20)])
@@ -140,6 +141,129 @@ class TestDifferentialProfiler(unittest.TestCase):
         self.assertIn("TachyonPulse Differential Profiling Report", report)
         self.assertIn("worker", report)
         self.assertIn("CHANGED", report)
+        self.assertIn("REGRESSION ANALYSIS", report)
+        self.assertIn("REGRESSION DETAILS", report)
+
+    # Regression classification acceptance tests.
+
+    def test_regression_detection(self):
+        before = make_snapshot([
+            ("worker", 150),
+            ("helper", 150),
+        ])
+        after = make_snapshot([
+            ("worker", 210),
+            ("helper", 90),
+        ])
+
+        result = compare_snapshots(before, after)
+
+        worker = next(
+            item for item in result["functions"]
+            if item["function"] == "worker"
+        )
+
+        self.assertEqual(worker["regression_status"], "regressed")
+        self.assertEqual(result["regressed_functions"], 1)
+
+    def test_improvement_detection(self):
+        before = make_snapshot([
+            ("worker", 210),
+            ("helper", 90),
+        ])
+        after = make_snapshot([
+            ("worker", 150),
+            ("helper", 150),
+        ])
+
+        result = compare_snapshots(before, after)
+
+        worker = next(
+            item for item in result["functions"]
+            if item["function"] == "worker"
+        )
+
+        self.assertEqual(worker["regression_status"], "improved")
+        self.assertEqual(result["improved_functions"], 1)
+
+    def test_no_significant_change_detection(self):
+        before = make_snapshot([
+            ("worker", 150),
+            ("helper", 150),
+        ])
+        after = make_snapshot([
+            ("worker", 150),
+            ("helper", 150),
+        ])
+
+        result = compare_snapshots(before, after)
+
+        worker = next(
+            item for item in result["functions"]
+            if item["function"] == "worker"
+        )
+
+        self.assertEqual(
+            worker["regression_status"],
+            "no_significant_change",
+        )
+        self.assertEqual(
+            result["no_significant_change_functions"],
+            3,
+        )
+
+    def test_low_sample_volume_is_inconclusive(self):
+        before = make_snapshot([
+            ("worker", 40),
+            ("helper", 40),
+        ])
+        after = make_snapshot([
+            ("worker", 70),
+            ("helper", 10),
+        ])
+
+        result = compare_snapshots(before, after)
+
+        worker = next(
+            item for item in result["functions"]
+            if item["function"] == "worker"
+        )
+
+        self.assertEqual(worker["regression_status"], "inconclusive")
+        self.assertEqual(result["inconclusive_functions"], 3)
+
+    def test_added_and_removed_functions_are_inconclusive(self):
+        before = make_snapshot([
+            ("worker", 150),
+            ("helper", 150),
+        ])
+        after = make_snapshot([
+            ("worker", 150),
+            ("new_function", 150),
+        ])
+
+        result = compare_snapshots(before, after)
+
+        new_function = next(
+            item for item in result["functions"]
+            if item["function"] == "new_function"
+        )
+
+        removed_function = next(
+            item for item in result["functions"]
+            if item["function"] == "helper"
+        )
+
+        self.assertEqual(
+            new_function["regression_status"],
+            "inconclusive",
+        )
+        self.assertEqual(
+            removed_function["regression_status"],
+            "inconclusive",
+        )
+        self.assertEqual(result["added_functions"], 1)
+        self.assertEqual(result["removed_functions"], 1)
 
 
 if __name__ == "__main__":
