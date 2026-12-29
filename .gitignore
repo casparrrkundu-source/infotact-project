@@ -13,3 +13,5 @@ __pycache__/
 venv/
 tachyonpulse_profile.html
 /data/live_snapshots/
+# Rust build artifacts
+**/target/
