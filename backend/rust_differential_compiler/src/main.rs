@@ -100,11 +100,30 @@ fn validate_folded(stacks: &FoldedStacks) -> Result<(), String> {
     Ok(())
 }
 
-fn load_folded(path: &str) -> Result<FoldedStacks, Box<dyn Error>> {
-    let contents = fs::read_to_string(path)?;
-    let json: Value = serde_json::from_str(&contents)?;
-    let folded = compile_folded_stacks(&json)?;
-    validate_folded(&folded)?;
+fn load_folded(
+    path: &str,
+    snapshot_label: &str,
+) -> Result<FoldedStacks, Box<dyn Error>> {
+    let contents = fs::read_to_string(path).map_err(|error| {
+        std::io::Error::other(format!(
+            "Failed to read {} snapshot '{}': {}",
+            snapshot_label, path, error
+        ))
+    })?;
+
+    let json: Value = serde_json::from_str(&contents).map_err(|error| {
+        std::io::Error::other(format!(
+            "Failed to parse {} snapshot '{}': {}",
+            snapshot_label, path, error
+        ))
+    })?;
+
+    let folded = compile_folded_stacks(&json)
+        .map_err(std::io::Error::other)?;
+
+    validate_folded(&folded)
+        .map_err(std::io::Error::other)?;
+
     Ok(folded)
 }
 
@@ -210,14 +229,14 @@ fn run() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = env::args().collect();
 
     if args.len() != 3 {
-        println!(
-            "Usage: tachyonpulse-rust-differential-compiler <before.json> <after.json>"
-        );
-        return Ok(());
-    }
+    return Err(
+        "Usage: tachyonpulse-rust-differential-compiler <before.json> <after.json>"
+            .into(),
+    );
+}
 
-    let before = load_folded(&args[1])?;
-    let after = load_folded(&args[2])?;
+    let before = load_folded(&args[1], "before")?;
+let after = load_folded(&args[2], "after")?;
 
     let report = compare_folded_stacks(&before, &after)
         .map_err(std::io::Error::other)?;
