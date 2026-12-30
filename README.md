@@ -1,37 +1,46 @@
 # TachyonPulse
 
-**Zero-Overhead Production Async & Thread Profiler**  
+**Python Performance Monitoring and Profiling System**  
 **Infotact Solutions — Frontier Python Engineering Project 2**
 
-TachyonPulse is a Python profiling and diagnostics system designed to investigate performance bottlenecks in running Python applications, particularly services combining asynchronous workloads (`asyncio`) and multiple operating-system threads.
+TachyonPulse is a Python performance monitoring and profiling system designed to diagnose performance bottlenecks in running Python applications, particularly applications involving asynchronous workloads (`asyncio`) and multiple operating-system threads.
 
-The project uses Python 3.15 profiling capabilities and `sys.monitoring` to support external process profiling, event-loop blocker detection, live flamegraph visualization, diagnostic snapshots, and differential profiling.
+The project combines external process profiling, event-loop blocker detection, diagnostic snapshots, differential performance analysis, live flamegraph visualization, and a React-based monitoring dashboard.
 
-> **Project status: 28 December 2026**
+> **Project status: 31 December 2026**
 >
-> This README records implemented and validated functionality separately from partial and pending requirements. The formal under-2% throughput benchmark and hidden-blocker acceptance test remain outstanding. TachyonPulse must not yet be described as having proven zero-overhead performance.
+> TachyonPulse is under active development and final acceptance testing. Ten of the 25 Infotact requirements are complete. The remaining requirements are being addressed according to the agreed completion schedule.
+>
+> The under-2% performance-overhead target and hidden-blocker acceptance test have not yet been demonstrated. No zero-overhead performance claim is made.
 
-**Infotact submission date:** 7 January 2027  
-**Development and finalization deadline:** 6 January 2027  
-**GitHub:** https://github.com/casparrrkundu-source/infotact-project
+| Project information | Details |
+|---|---|
+| Organization | Infotact Solutions |
+| Project | TachyonPulse |
+| Development environment | Windows, PowerShell, VS Code |
+| Python version | Python 3.15.3 |
+| Repository | [GitHub Repository](https://github.com/casparrrkundu-source/infotact-project) |
+| Development deadline | 6 January 2027 |
+| Submission date | 7 January 2027 |
 
 ---
 
 ## 1. Project Objectives
 
-The official Infotact project brief defines the following main objectives:
+The main objectives of TachyonPulse are:
 
-1. Attach to running Python processes using their Process ID (PID), without modifying target application code.
-2. Capture Python execution stacks, including asynchronous task information and OS-thread stacks.
-3. Detect event-loop blocking operations using `sys.monitoring`.
-4. Attribute blocking operations to responsible functions and coroutines.
-5. Compare profiling snapshots using Python and Rust differential components.
-6. Generate folded-stack data and identify performance changes.
-7. Display profiling information through a React dashboard with D3 flamegraph visualization.
-8. Stream live profiling information using WebSockets.
-9. Capture diagnostic snapshots when a target application becomes unresponsive.
-10. Provide dashboard search, blocker alerts, HTML export, and performance reports.
-11. Validate profiler overhead, targeting less than 2% throughput degradation.
+1. Attach to running Python processes using their Process IDs without modifying target application code.
+2. Capture Python execution stacks and asynchronous task information.
+3. Diagnose operating-system thread execution.
+4. Detect event-loop blocking operations using Python's `sys.monitoring` API.
+5. Attribute blocking operations to responsible functions and execution contexts.
+6. Compare before-and-after profiling snapshots.
+7. Compile and analyze profiling data using Python and Rust components.
+8. Generate flamegraph visualizations for performance analysis.
+9. Stream live profiling information through WebSockets.
+10. Capture diagnostic snapshots for unresponsive or hung processes.
+11. Provide an interactive React monitoring dashboard.
+12. Measure profiler performance overhead and validate the required performance target.
 
 ---
 
@@ -40,124 +49,132 @@ The official Infotact project brief defines the following main objectives:
 | Component | Technology |
 |---|---|
 | Programming language | Python 3.15 |
-| External profiling | Python profiling/Tachyon sampling interface |
 | Event-loop monitoring | `sys.monitoring` |
-| Backend | FastAPI |
-| Server | Uvicorn |
-| System metrics | psutil |
+| Backend framework | FastAPI |
+| API server | Uvicorn |
+| System monitoring | psutil |
 | Frontend | React |
 | Frontend tooling | Vite |
-| Flamegraph visualization | D3-Flamegraph |
+| Visualization | D3-Flamegraph |
 | Live communication | WebSockets |
 | Snapshot storage | JSON |
-| Differential profiler | Python |
-| Folded-stack compiler | Python |
-| Planned differential component | Rust |
-| Development environment | Windows, PowerShell, VS Code |
-
-The development environment has been tested with Python 3.15.3.
+| Differential analysis | Python |
+| Differential compiler | Python and Rust |
+| Development tools | VS Code, PowerShell, Git |
 
 ---
 
-## 3. Requirement Completion Status
+## 3. Infotact Requirement Completion Status
 
-The following table tracks all 25 Infotact requirements.
+The project tracks all 25 acceptance requirements.
 
-| No. | Infotact requirement | Status | Implementation and remaining work |
-|---:|---|---|---|
-| 1 | External PID attachment | **Complete** | External process attachment and invalid PID handling tested. |
-| 2 | External sampling engine | **Complete** | Representative five-second run captured 5,000 samples at approximately 1,000 samples/second with zero reported errors. |
-| 3 | Async task-tree diagnostics | **Complete** | Async profiling workload with multiple tasks captured and inspected. |
-| 4 | Coroutine await-chain diagnostics | **Complete** | Async-aware profiling and task/await-chain information validated. |
-| 5 | OS thread-stack diagnostics | **Partial** | Multi-thread profiling works; comprehensive OS thread-stack acceptance validation remains. |
-| 6 | Detect event-loop blockers exceeding 50 ms | **Complete** | Integrated `sys.monitoring` detector passed controlled 50 ms and 200 ms blocker tests. |
-| 7 | Exact blocker attribution | **Partial** | Function-level attribution and `time.sleep` identification work; exact coroutine/task attribution remains. |
-| 8 | Hidden blocker detection without changing target code | **Pending** | Hidden-blocker acceptance test against an unmodified target application remains. |
-| 9 | Throughput degradation below 2% | **Pending** | Formal overhead benchmark remains. |
-| 10 | Differential profiling | **Complete** | Before/after snapshot comparison, function-level changes, sampling accounting and readable reports implemented and validated. |
-| 11 | Python differential compiler | **Partial** | Folded-stack compilation and comparison implemented and tested. Full-scale raw-stack aggregation and remaining acceptance validation remain. |
-| 12 | Rust differential compiler | **Pending** | Rust implementation and parity validation remain. |
-| 13 | React monitoring dashboard | **Partial** | React/Vite dashboard displays system metrics, blocker information, monitoring controls and flamegraph data. Remaining acceptance features need completion. |
-| 14 | D3-Flamegraph integration | **Complete** | Flamegraph display, sizing, hover information, zoom and navigation tested. |
-| 15 | WebSocket live streaming | **Complete** | Backend WebSocket streaming and frontend live updates implemented and validated. |
-| 16 | Two-second live flamegraph refresh | **Complete** | Repeated flamegraph updates at the two-second interval validated. |
-| 17 | Health-check timeout detection | **Pending** | Automatic health-check timeout detection remains. |
-| 18 | Automatic hung-process snapshots | **Pending** | Automatic timeout-triggered diagnostic snapshots remain. |
-| 19 | Thread and coroutine diagnostic dumps | **Partial** | Manual thread and asyncio snapshots captured and saved; automatic integration and comprehensive validation remain. |
-| 20 | Dashboard search | **Pending** | Search and filtering remain. |
-| 21 | Blocker alerts | **Pending** | Dashboard blocker alerts remain. |
-| 22 | HTML export | **Pending** | Exportable HTML performance reports remain. |
-| 23 | README and architecture documentation | **Partial** | README updated; separate complete architecture and final documentation remain. |
-| 24 | Benchmark results and demo materials | **Partial** | Profiling screenshots and logs collected; formal benchmark and final demo materials remain. |
-| 25 | Live-profiler snapshot storage and retrieval | **Complete** | JSON snapshot storage, metadata, listing and retrieval implemented and validated. |
+### Requirement summary
 
-### Current requirement summary
+| Status | Count |
+|---|---:|
+| Complete | 10 |
+| Partial | 8 |
+| Pending | 7 |
+| **Total** | **25** |
 
-- **Complete:** 10
-- **Partial:** 7
-- **Pending:** 8
-- **Total:** 25
+### Complete requirements
 
-A requirement is marked complete only when implementation, repeatable validation and supporting evidence are available.
+| No. | Requirement | Validation summary |
+|---:|---|---|
+| 1 | External PID attachment | External process attachment and invalid PID handling tested. |
+| 2 | External sampling engine | Representative sampling tests completed, including approximately 1,000 samples/second. |
+| 3 | Async task-tree diagnostics | Async profiling and task information tested. |
+| 4 | Coroutine await-chain diagnostics | Coroutine and await-chain profiling tested. |
+| 6 | 50 ms blocker detection | Controlled 50 ms and 200 ms blocker tests passed. |
+| 13 | React monitoring dashboard | Live profiler integration, sample counter, flamegraph, monitoring controls and production build validated. |
+| 14 | D3-Flamegraph integration | Flamegraph rendering and visualization integrated into the dashboard. |
+| 15 | WebSocket live streaming | Live profiling snapshots streamed to the React dashboard. |
+| 16 | Two-second flamegraph refresh | Two-second live update interval validated. |
+| 25 | Live-profiler snapshot storage and retrieval | Persistent JSON snapshots, listing and retrieval validated. |
+
+### Partial requirements
+
+| No. | Requirement | Remaining work |
+|---:|---|---|
+| 5 | OS thread-stack diagnostics | Complete acceptance-level stack validation. |
+| 7 | Exact blocker attribution | Validate attribution across representative blocking operations and execution contexts. |
+| 10 | Differential profiling | Complete regression-specific acceptance tests and evidence. |
+| 11 | Python differential compiler | Complete higher-volume raw-stack aggregation and scale validation. |
+| 12 | Rust differential compiler | Complete scale testing and Python/Rust parity validation. |
+| 19 | Thread/coroutine diagnostic dumps | Complete dump acceptance tests and verify diagnostic content. |
+| 23 | README and architecture documentation | Finalize architecture, setup, usage and evidence documentation. |
+| 24 | Benchmark and demo | Complete formal benchmark results and repeatable demonstration materials. |
+
+### Pending requirements
+
+| No. | Requirement | Planned work |
+|---:|---|---|
+| 8 | Hidden blocker detection | Demonstrate detection without modifying target application code. |
+| 9 | Under-2% throughput degradation | Conduct repeatable baseline-versus-monitored benchmark. |
+| 17 | Health-check timeout | Implement and validate health-check timeout handling. |
+| 18 | Automatic hung-process snapshots | Automatically capture diagnostic snapshots when a process becomes unresponsive. |
+| 20 | Dashboard search | Implement function search and filtering. |
+| 21 | Blocker alerts | Implement dashboard blocker alerts. |
+| 22 | HTML export | Generate and validate standalone HTML reports. |
+
+**Acceptance rule:** A requirement is marked Complete only after implementation, repeatable validation and supporting evidence are available.
 
 ---
 
-## 4. Project Architecture
+## 4. System Architecture
 
 ```text
-TachyonPulse
-│
-├── External Python Target Process
-│       │
-│       └── External Sampling Engine
-│
-├── FastAPI Backend
-│       │
-│       ├── External Profiling CLI
-│       ├── Live Profiler
-│       ├── Event-Loop Blocker Detector
-│       ├── Diagnostic Snapshot Manager
-│       ├── Live Snapshot Storage
-│       ├── Differential Profiler
-│       └── Python Differential Compiler
-│
-├── WebSocket Communication
-│       │
-│       └── Live Flamegraph Updates
-│
-└── React Dashboard
-        │
-        ├── System Metrics
-        ├── Monitoring Controls
-        ├── Blocker Information
-        ├── D3 Flamegraph
-        └── Live Profiling Display
+                 TachyonPulse
+                      |
+          External Python Target
+                      |
+             External Profiler
+                      |
+                FastAPI Backend
+                      |
+       +--------------+--------------+
+       |              |              |
+   Live Profiler  Blocker Detector  Diagnostics
+       |              |              |
+       +--------------+--------------+
+                      |
+              Snapshot Storage
+                      |
+             Differential Engine
+                      |
+               WebSocket Stream
+                      |
+               React Dashboard
+                      |
+                D3 Flamegraph
 ```
 
-### Main backend modules
+### Main backend components
 
-| File | Responsibility |
+| Module | Responsibility |
 |---|---|
 | `backend/app/main.py` | FastAPI application and API routes |
-| `backend/app/blocker_detector.py` | Blocker detection functionality |
-| `backend/app/blocker_detector_integrated.py` | Integrated `sys.monitoring` blocker detector |
-| `backend/app/live_profiler.py` | Continuous external profiling service |
-| `backend/app/live_snapshot_storage.py` | Snapshot persistence and retrieval |
+| `backend/app/blocker_detector_integrated.py` | Integrated event-loop blocker detection |
+| `backend/app/live_profiler.py` | Continuous external process profiling |
+| `backend/app/live_snapshot_storage.py` | Persistent profiling snapshot storage |
 | `backend/app/diagnostic_snapshots.py` | Thread and asyncio diagnostic snapshots |
-| `backend/app/differential_profiler.py` | Before/after profiling comparison |
-| `backend/app/python_differential_compiler.py` | Folded-stack compilation and comparison |
-| `backend/tachyon_cli.py` | External PID profiling CLI |
+| `backend/app/differential_profiler.py` | Before-and-after profiling comparison |
+| `backend/app/python_differential_compiler.py` | Python folded-stack compilation and comparison |
+| `backend/tachyon_cli.py` | External PID profiling command-line interface |
 
 ---
 
-## 5. Implemented Features and Validation
+## 5. Implemented Features
 
-### 5.1 External PID Profiling
+### 5.1 External Process Profiling
 
-Implemented:
-- Project-owned profiling CLI.
-- External Python process attachment using PID.
-- PID validation and invalid PID error handling.
+TachyonPulse supports profiling an independently running Python process using its PID.
+
+Implemented functionality:
+
+- External process attachment.
+- PID validation.
+- Invalid PID handling.
 - Configurable profiling duration and sampling options.
 - Flamegraph output generation.
 
@@ -172,260 +189,198 @@ Errors: 0
 
 Evidence: `evidence/01_external_attach/`
 
-### 5.2 Async Profiling
+### 5.2 Asynchronous Profiling
 
 Implemented and tested:
-- Async profiling target workload.
-- Concurrent asyncio tasks.
-- Async-aware profiling.
-- Task and coroutine stack inspection.
 
-Test workload:
-
-- `fast_task`
-- `background_task`
-- `mixed_task`
+- Async profiling workloads.
+- Multiple concurrent asyncio tasks.
+- Async-aware stack profiling.
+- Task and coroutine information.
 
 Evidence: `evidence/04_async_profiling/`
 
 ### 5.3 Multi-thread Profiling
 
 Implemented:
-- Multi-thread profiling test workload.
+
+- Multi-thread profiling test workloads.
 - External sampling of a running Python process.
-- Worker function visibility in profiling output.
+- Worker-function visibility in profiling output.
+
+Comprehensive OS thread-stack acceptance validation remains in progress.
 
 Evidence: `evidence/05_thread_profiling/`
 
-### 5.4 Event-Loop Blocker Detection
+### 5.4 Event-loop Blocker Detection
 
-Implemented:
-- `sys.monitoring` integration.
-- Configurable blocker threshold.
-- Function-level blocker attribution.
+The integrated blocker detector uses Python's `sys.monitoring` API.
+
+Implemented functionality:
+
+- Event-loop blocker detection.
+- 50 ms detection threshold.
+- Function-level attribution.
 - Identification of blocking operations such as `time.sleep`.
-- FastAPI blocker monitoring endpoints.
+- FastAPI monitoring endpoints.
 
-Configured threshold:
+Controlled validation:
 
-```text
-50 milliseconds
-```
-
-Controlled tests:
-- 200 ms blocker detected.
 - 50 ms blocker detected.
+- 200 ms blocker detected.
+- Blocking function and operation information recorded.
 
 Evidence: `evidence/06_sys_monitoring/`
 
-**Remaining:** Hidden-blocker acceptance testing without modifying target code and exact coroutine/task attribution.
+### 5.5 React Monitoring Dashboard
 
-### 5.5 React Dashboard and Flamegraph
+The React dashboard integrates the backend monitoring services and provides:
 
-Implemented:
-- React and Vite dashboard.
 - CPU and RAM metrics.
 - Blocker information.
-- Monitoring controls.
-- Profiler status.
-- D3 flamegraph integration.
-- Flamegraph hover information.
-- Zoom and navigation.
-- Production frontend build.
+- Monitoring start and stop controls.
+- Live profiler connection status.
+- Target process PID.
+- Actual live profiler sample counter.
+- Last-update timestamp.
+- Embedded D3 flamegraph visualization.
+
+Dashboard validation completed on 31 December:
+
+- WebSocket connection established.
+- Live sample counter verified against backend profiler status.
+- Flamegraph rendered successfully.
+- Start Monitoring control validated.
+- Stop Monitoring control validated.
+- Frontend production build completed successfully.
+
+Evidence:
+
+`evidence/07_react_dashboard/`
+
+Key screenshots:
+
+- `react_dashboard_start_monitoring.png`
+- `websocket_live_profiler_active.png`
+- `websocket_live_profiler_status_count.png`
+
+### 5.6 WebSocket Live Profiling
+
+The backend streams profiling snapshots through:
+
+```text
+/ws/flamegraph
+```
+
+Implemented functionality:
+
+- WebSocket connection.
+- Live flamegraph snapshot transmission.
+- React frontend integration.
+- Automatic reconnection handling.
+- Two-second update interval.
+
+The dashboard displays the actual live profiler sample count from the backend status payload rather than confusing it with the flamegraph's aggregated sample value.
 
 Evidence: `evidence/07_react_dashboard/`
 
-### 5.6 WebSocket Live Streaming
-
-Implemented:
-- Backend WebSocket endpoint.
-- Live flamegraph snapshot streaming.
-- Frontend WebSocket integration.
-- Repeated flamegraph updates.
-- Two-second refresh interval.
-
-The live flamegraph is updated using successive profiling snapshots rather than remaining a single static display.
-
-Evidence: `evidence/07_react_dashboard/`
-
-### 5.7 Diagnostic Snapshots
-
-Implemented:
-- Manual thread diagnostic capture.
-- Manual asyncio diagnostic capture.
-- Saved diagnostic output.
-
-Evidence: `evidence/diagnostic_snapshots/`
-
-**Remaining:** Automatic diagnostic capture triggered by a health-check timeout.
-
-### 5.8 Live Snapshot Storage and Retrieval
+### 5.7 Live Snapshot Storage
 
 Implemented in:
 
 `backend/app/live_snapshot_storage.py`
 
 Capabilities:
-- Save flamegraph snapshots as JSON.
-- Record target PID and capture timestamp.
-- Store session metadata and sample count.
-- List stored snapshots.
+
+- Save profiling snapshots as JSON.
+- Record PID and capture timestamps.
+- Store profiling metadata.
+- List saved snapshots.
 - Retrieve individual snapshots.
-- Expose snapshot operations through FastAPI.
 
 Evidence: `evidence/08_snapshot_storage/`
 
-### 5.9 Differential Profiling Engine
+### 5.8 Differential Profiling
 
 Implemented in:
 
 `backend/app/differential_profiler.py`
 
-Capabilities:
-- Load before/after profiling snapshots.
-- Resolve flamegraph string-table indexes.
-- Traverse flamegraph trees.
-- Aggregate function-level self and inclusive sample counts.
-- Identify added functions.
-- Identify removed functions.
-- Identify changed functions.
-- Identify unchanged functions.
-- Calculate sample-share changes.
-- Report metadata sampling events separately from expanded stack samples.
-- Generate readable differential reports.
+Capabilities include:
 
-Validation:
-- Eight focused unit tests passed.
-- Matching-function comparison tested.
-- Added and removed function detection tested.
-- Changed sample counts tested.
-- Real saved snapshots compared successfully.
+- Before-and-after snapshot comparison.
+- Function-level sample aggregation.
+- Function change identification.
+- Added and removed function detection.
+- Sample-share comparisons.
+- Differential report generation.
 
-Evidence: `evidence/10_differential_profiling/`
+Regression-specific acceptance testing and evidence remain in progress.
 
-**Important:** Sample-count changes are profiling signals, not direct CPU-time measurements. Comparable capture conditions are necessary before interpreting a change as a performance regression.
-
-### 5.10 Python Differential Compiler
+### 5.9 Python Differential Compiler
 
 Implemented in:
 
 `backend/app/python_differential_compiler.py`
 
-Capabilities:
-- Convert flamegraph hierarchies into folded-stack paths.
-- Resolve function names using string tables.
-- Aggregate duplicate stack paths.
-- Sum self-sample counts.
-- Compare before and after folded-stack results.
-- Identify added, removed, changed and unchanged paths.
-- Calculate sample deltas.
-- Generate readable reports.
+Capabilities include:
 
-Validation:
-- Nine focused unit tests passed.
-- String-table resolution tested.
-- Duplicate-path aggregation tested.
-- Added/removed/changed/unchanged paths tested.
-- Real saved snapshots compiled and compared.
-- Controlled sample increase correctly identified.
-- Combined differential test suite: 17 tests passed.
+- Folded-stack path generation.
+- Function-name resolution.
+- Duplicate stack-path aggregation.
+- Before-and-after stack comparison.
+- Added, removed, changed and unchanged path identification.
+- Sample-delta reporting.
 
-Evidence: `evidence/11_python_differential_compiler/`
+Higher-volume raw-stack aggregation and scale validation remain scheduled.
 
-**Remaining:** Full-scale raw-stack aggregation and stress validation. Rust differential compiler remains pending.
+### 5.10 Diagnostic Snapshots
+
+Manual thread and asyncio diagnostic snapshot functionality has been developed and tested.
+
+Remaining work includes completing acceptance validation and integrating automatic snapshot capture with health-check timeout and hung-process detection.
 
 ---
 
-## 6. Differential Sampling Interpretation
-
-TachyonPulse distinguishes between:
-
-- Metadata sampling events.
-- Expanded stack samples.
-- Function-level self-sample counts.
-- Folded-stack path sample counts.
-
-Async task expansion may produce multiple logical stack contributions from one sampling event. Therefore, metadata sample counts and expanded flamegraph stack counts must not be treated as interchangeable.
-
-An increased sample count does not automatically establish a CPU performance regression. Capture duration, workload, sampling volume and sample share must be considered.
-
----
-
-## 7. Repository Structure
-
-```text
-TachyonPulse/
-│
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── blocker_detector.py
-│   │   ├── blocker_detector_integrated.py
-│   │   ├── diagnostic_snapshots.py
-│   │   ├── differential_profiler.py
-│   │   ├── python_differential_compiler.py
-│   │   ├── live_profiler.py
-│   │   └── live_snapshot_storage.py
-│   │
-│   ├── tachyon_cli.py
-│   ├── test_differential_profiler.py
-│   ├── test_python_differential_compiler.py
-│   └── test_real_snapshot_removal.py
-│
-├── data/
-│   └── live_snapshots/
-│
-├── evidence/
-│   ├── 01_external_attach/
-│   ├── 04_async_profiling/
-│   ├── 05_thread_profiling/
-│   ├── 06_sys_monitoring/
-│   ├── 07_react_dashboard/
-│   ├── 08_snapshot_storage/
-│   ├── 10_differential_profiling/
-│   ├── 11_python_differential_compiler/
-│   └── diagnostic_snapshots/
-│
-├── frontend/
-│   ├── async_profiling_test_target.py
-│   ├── multithread_profiling_test_target.py
-│   └── dashboard/
-│
-├── backups/
-├── README.md
-└── .gitignore
-```
-
-This is a high-level structure; additional files and evidence may exist in individual directories.
-
----
-
-## 8. Installation and Execution
+## 6. Installation and Execution
 
 ### Prerequisites
 
-- Windows with PowerShell.
+- Windows operating system.
 - Python 3.15.
 - Git.
 - Node.js and npm.
-- Required Python profiling/Tachyon sampling interface.
+- VS Code.
+- Required profiling/sampling dependencies.
 
-### Backend setup
+### Clone the repository
 
 ```powershell
-cd C:\TachyonPulse
+git clone https://github.com/casparrrkundu-source/infotact-project.git
 
+cd C:\TachyonPulse
+```
+
+### Create the Python environment
+
+```powershell
 py -3.15 -m venv .venv
 
 .\.venv\Scripts\python.exe -m pip install fastapi uvicorn psutil
 ```
 
-Ensure the profiling/Tachyon sampling interface is installed and available in the same Python environment.
+Install any additional profiling dependencies required by the project in the same virtual environment.
 
-Start the backend:
+### Start the backend
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8003
+```
+
+Backend:
+
+```text
+http://127.0.0.1:8003
 ```
 
 API documentation:
@@ -434,15 +389,9 @@ API documentation:
 http://127.0.0.1:8003/docs
 ```
 
-Health check:
+### Start the React dashboard
 
-```powershell
-Invoke-RestMethod -Uri "http://127.0.0.1:8003/health"
-```
-
-### Frontend setup
-
-Open another PowerShell terminal:
+Open a second PowerShell terminal:
 
 ```powershell
 cd C:\TachyonPulse\frontend\dashboard
@@ -452,17 +401,21 @@ npm install
 npm run dev
 ```
 
-For production build:
+Open the local Vite URL displayed in the terminal.
+
+### Production build
 
 ```powershell
 npm run build
 ```
 
-Open the local URL displayed by Vite.
+On PowerShell installations where npm.ps1 execution is blocked, use:
+
+```powershell
+npm.cmd run build
+```
 
 ### External profiling CLI
-
-Inspect the CLI:
 
 ```powershell
 cd C:\TachyonPulse
@@ -476,132 +429,159 @@ Use a valid PID belonging to a running Python process.
 
 ---
 
-## 9. Backend API Overview
+## 7. Backend API Reference
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/` | Application information |
 | GET | `/health` | Backend health |
-| GET | `/system/metrics` | System metrics |
+| GET | `/system/metrics` | CPU and RAM metrics |
 | GET | `/blockers` | Blocker information |
 | POST | `/monitor/start` | Start blocker monitoring |
 | POST | `/monitor/stop` | Stop blocker monitoring |
-| GET | `/monitor/status` | Blocker-monitor status |
+| GET | `/monitor/status` | Monitoring status |
 | POST | `/live-profiler/start?pid=<PID>` | Start live profiling |
 | POST | `/live-profiler/stop` | Stop live profiling |
-| GET | `/live-profiler/status` | Live-profiler status |
-| POST | `/live-profiler/snapshot` | Save a snapshot |
+| GET | `/live-profiler/status` | Live profiler status |
+| POST | `/live-profiler/snapshot` | Save a profiler snapshot |
 | GET | `/live-profiler/snapshots` | List saved snapshots |
 | GET | `/live-profiler/snapshots/{snapshot_id}` | Retrieve a snapshot |
-| WebSocket | `/ws/flamegraph` | Stream live flamegraph snapshots |
+| WebSocket | `/ws/flamegraph` | Live flamegraph streaming |
 
-Additional simulator routes are available for controlled CPU, memory and blocker workloads. Check `/docs` for current request parameters.
+Refer to `/docs` for the current API parameters and response schemas.
 
 ---
 
-## 10. Testing Commands
+## 8. Testing
 
-Differential profiler tests:
+Run focused differential profiling tests:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest backend.test_differential_profiler -v
 ```
 
-Python differential compiler tests:
+Run Python compiler tests:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest backend.test_python_differential_compiler -v
 ```
 
-Combined differential tests:
+Run both modules:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest backend.test_differential_profiler backend.test_python_differential_compiler -v
 ```
 
-Recorded combined result on 28 December 2026:
+Validate backend syntax:
 
-```text
-17 tests passed
+```powershell
+.\.venv\Scripts\python.exe -m py_compile backend\app\main.py
 ```
 
-This result refers to the two differential test modules, not the entire project test suite.
-
-Before committing:
+Check Git changes:
 
 ```powershell
 git status --short
+
 git diff --check
 ```
 
+These are focused test commands, not a claim that the entire project test suite has passed.
+
 ---
 
-## 11. Evidence Directory
+## 9. Evidence and Validation
 
-| Directory | Evidence |
+The project maintains evidence folders for acceptance testing.
+
+| Directory | Purpose |
 |---|---|
-| `evidence/01_external_attach/` | External PID attachment and CLI |
+| `evidence/01_external_attach/` | External PID attachment |
 | `evidence/04_async_profiling/` | Async profiling |
 | `evidence/05_thread_profiling/` | Multi-thread profiling |
 | `evidence/06_sys_monitoring/` | Blocker detection and attribution |
-| `evidence/07_react_dashboard/` | React dashboard and live flamegraph |
-| `evidence/08_snapshot_storage/` | Snapshot storage and retrieval |
-| `evidence/10_differential_profiling/` | Differential profiling tests and real snapshots |
-| `evidence/11_python_differential_compiler/` | Python compiler and folded-stack validation |
-| `evidence/diagnostic_snapshots/` | Thread and coroutine diagnostic snapshots |
+| `evidence/07_react_dashboard/` | React dashboard and WebSocket visualization |
+| `evidence/08_snapshot_storage/` | Snapshot persistence and retrieval |
+| `evidence/10_differential_profiling/` | Differential profiler validation |
+| `evidence/11_python_differential_compiler/` | Python compiler validation |
+| `evidence/diagnostic_snapshots/` | Diagnostic snapshot outputs |
 
-Evidence includes screenshots, logs and test outputs where available.
-
----
-
-## 12. Remaining Development Work
-
-The following requirements remain in the Infotact completion plan:
-
-1. Finish Python differential compiler acceptance and higher-volume aggregation validation.
-2. Implement the Rust differential compiler.
-3. Validate Python/Rust differential output consistency.
-4. Implement regression highlighting and regression detection.
-5. Complete the remaining React dashboard acceptance requirements.
-6. Implement health-check timeout detection.
-7. Integrate automatic hung-process diagnostic snapshots.
-8. Complete OS thread-stack validation.
-9. Improve exact coroutine/task blocker attribution.
-10. Implement dashboard search.
-11. Implement blocker alerts.
-12. Implement HTML export.
-13. Perform the hidden-blocker test without changing target application code.
-14. Benchmark profiler overhead and verify the under-2% target.
-15. Finalize architecture documentation, benchmark report and demonstration materials.
-16. Complete final integration testing, evidence review and GitHub synchronization.
-
-The agreed development window runs through 6 January 2027. The submission date is 7 January 2027.
+Additional evidence directories will be added as the remaining acceptance tests are completed.
 
 ---
 
-## 13. Engineering and Acceptance Principles
+## 10. Remaining Development Schedule
 
-- Follow the official Infotact project requirements.
-- Do not mark a requirement complete without implementation, repeatable validation and evidence.
-- Do not claim zero overhead without a benchmark.
-- Do not claim the hidden-blocker requirement is complete based only on a controlled blocker test.
-- Do not treat metadata sample counts and expanded stack samples as identical.
-- Do not interpret sample-count increases as direct CPU-time regressions.
-- Distinguish manual diagnostic snapshots from automatic timeout-triggered snapshots.
-- Preserve backups and keep unnecessary generated files out of Git.
-- Record evidence for acceptance-critical functionality.
-- Keep incomplete requirements marked Partial or Pending until their acceptance conditions are met.
+The remaining work follows the agreed Infotact completion plan.
+
+| Date | Planned work | Requirements |
+|---|---|---|
+| 31 Dec 2026 | React dashboard completion and integration verification | #13–16 |
+| 1 Jan 2027 | Health-check timeout implementation and validation | #17 |
+| 2 Jan 2027 | Automatic hung-process snapshots | #18 |
+| 3 Jan 2027 | Thread/coroutine diagnostics and exact attribution | #5, #7, #19 |
+| 4 Jan 2027 | Dashboard search, blocker alerts and HTML export | #20, #21, #22 |
+| 5 Jan 2027 | Hidden-blocker test and overhead benchmark | #8, #9 |
+| 6 Jan 2027 | Differential/compiler validation, documentation and final integration | #10–12, #23, #24 |
+| 7 Jan 2027 | Final submission to Infotact Solutions | Submission |
+
+The development and finalization deadline is 6 January 2027. The following day is reserved for submission.
 
 ---
 
-## 14. Project Repository
+## 11. Final Acceptance Criteria
 
-**GitHub Repository:**  
+Before submission, the following must be reviewed:
+
+- All 25 Infotact requirements.
+- Repeatable validation for each completed requirement.
+- Regression-specific differential profiling tests.
+- Python and Rust compiler scale and parity tests.
+- Hidden-blocker acceptance test.
+- Measured throughput degradation against the under-2% target.
+- Health-check timeout behaviour.
+- Automatic hung-process diagnostic snapshots.
+- Dashboard search, blocker alerts and HTML export.
+- Final README and architecture documentation.
+- Benchmark results and demonstration script.
+- Complete evidence review.
+- GitHub synchronization.
+
+Any requirement that does not satisfy its acceptance conditions will remain marked Partial or Pending.
+
+---
+
+## 12. Engineering Principles
+
+TachyonPulse development follows these principles:
+
+1. Follow the official Infotact acceptance requirements.
+2. Validate implementation through repeatable tests.
+3. Preserve evidence for acceptance-critical functionality.
+4. Avoid unsupported performance claims.
+5. Distinguish manual diagnostic snapshots from automatic snapshots.
+6. Keep differential profiling interpretations grounded in comparable sampling conditions.
+7. Preserve backups and avoid staging unrelated files.
+8. Maintain accurate Complete, Partial and Pending statuses.
+9. Document known limitations honestly.
+10. Synchronize validated changes with GitHub.
+
+---
+
+## 13. Repository
+
+**GitHub Repository:**
+
 https://github.com/casparrrkundu-source/infotact-project
 
-**Project:** TachyonPulse — Zero-Overhead Production Async & Thread Profiler  
-**Organization:** Infotact Solutions  
-**Project status recorded:** 28 December 2026  
-**Submission:** 7 January 2027
+**Branch:** `main`
 
-This README represents the implementation and validation status documented through 28 December 2026. It should be updated as additional requirements are implemented and accepted.
+**Latest dashboard integration commit:** `61bebdb`
+
+**Project:** TachyonPulse  
+**Organization:** Infotact Solutions  
+**Submission deadline:** 7 January 2027
+
+---
+
+*TachyonPulse — Python Performance Monitoring and Profiling System.*
