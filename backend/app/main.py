@@ -208,6 +208,7 @@ def retrieve_live_snapshot(snapshot_id: str):
 
     return snapshot
 
+
 # --------------------------------------------------
 # WebSocket flamegraph streaming
 # --------------------------------------------------
@@ -218,12 +219,17 @@ async def flamegraph_websocket(websocket: WebSocket):
 
     try:
         while True:
+            # Get the latest flamegraph data
             snapshot = live_profiler.get_snapshot()
+
+            # Get the actual profiler status and sample count
+            status = live_profiler.get_status()
 
             await websocket.send_json({
                 "type": "flamegraph_snapshot",
                 "timestamp": datetime.now().isoformat(),
-                "data": snapshot
+                "data": snapshot,
+                "status": status,
             })
 
             await asyncio.sleep(2)

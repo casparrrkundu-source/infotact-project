@@ -113,7 +113,12 @@ function App() {
           if (!profilerData?.available || !profilerData.flamegraph) {
             latestFlamegraphRef.current = null
             setLiveProfilerPid(null)
-            setLiveSampleCount(0)
+            setLiveSampleCount(
+              typeof message.status?.samples === 'number'
+                ? message.status.samples
+                : 0
+            )
+            setLiveUpdatedAt(new Date().toLocaleTimeString())
             return
           }
 
@@ -121,9 +126,15 @@ function App() {
           latestFlamegraphRef.current = snapshot
 
           setLiveProfilerPid(profilerData.pid)
+
+          // Display the actual live profiler sample count.
+          // Flamegraph snapshot.value remains dedicated to visualization.
           setLiveSampleCount(
-            typeof snapshot.value === 'number' ? snapshot.value : 0
+            typeof message.status?.samples === 'number'
+              ? message.status.samples
+              : 0
           )
+
           setLiveUpdatedAt(new Date().toLocaleTimeString())
 
           sendLatestSnapshot()
@@ -153,6 +164,7 @@ function App() {
       if (socket) socket.close()
     }
   }, [])
+
   useEffect(() => {
     fetchDashboard()
 
@@ -438,9 +450,9 @@ function App() {
 
               <span className="event-count">
                 WebSocket: {liveConnection}
-              {' · '}PID: {liveProfilerPid ?? '--'}
-              {' · '}Samples: {liveSampleCount.toLocaleString()}
-              {' · '}Updated: {liveUpdatedAt || '--'}
+                {' · '}PID: {liveProfilerPid ?? '--'}
+                {' · '}Samples: {liveSampleCount.toLocaleString()}
+                {' · '}Updated: {liveUpdatedAt || '--'}
               </span>
             </div>
 
