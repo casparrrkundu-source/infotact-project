@@ -1,0 +1,40 @@
+========== TEST RUN 1/3 ==========
+test_fastapi_endpoint_timeout_and_recovery (backend.test_health_check.TestHealthCheckMonitor.test_fastapi_endpoint_timeout_and_recovery) ... ok
+test_normal_responsive_probe (backend.test_health_check.TestHealthCheckMonitor.test_normal_responsive_probe) ... ok
+test_recovery_after_timeout (backend.test_health_check.TestHealthCheckMonitor.test_recovery_after_timeout) ... ok
+test_rejects_negative_timeout (backend.test_health_check.TestHealthCheckMonitor.test_rejects_negative_timeout) ... ok
+test_rejects_zero_timeout (backend.test_health_check.TestHealthCheckMonitor.test_rejects_zero_timeout) ... ok
+test_slow_probe_times_out (backend.test_health_check.TestHealthCheckMonitor.test_slow_probe_times_out) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.362s
+
+OK
+
+
+========== TEST RUN 2/3 ==========
+test_fastapi_endpoint_timeout_and_recovery (backend.test_health_check.TestHealthCheckMonitor.test_fastapi_endpoint_timeout_and_recovery) ... ok
+test_normal_responsive_probe (backend.test_health_check.TestHealthCheckMonitor.test_normal_responsive_probe) ... ok
+test_recovery_after_timeout (backend.test_health_check.TestHealthCheckMonitor.test_recovery_after_timeout) ... ok
+test_rejects_negative_timeout (backend.test_health_check.TestHealthCheckMonitor.test_rejects_negative_timeout) ... ok
+test_rejects_zero_timeout (backend.test_health_check.TestHealthCheckMonitor.test_rejects_zero_timeout) ... ok
+test_slow_probe_times_out (backend.test_health_check.TestHealthCheckMonitor.test_slow_probe_times_out) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.370s
+
+OK
+
+
+========== TEST RUN 3/3 ==========
+test_fastapi_endpoint_timeout_and_recovery (backend.test_health_check.TestHealthCheckMonitor.test_fastapi_endpoint_timeout_and_recovery) ... ok
+test_normal_responsive_probe (backend.test_health_check.TestHealthCheckMonitor.test_normal_responsive_probe) ... ok
+test_recovery_after_timeout (backend.test_health_check.TestHealthCheckMonitor.test_recovery_after_timeout) ... ok
+test_rejects_negative_timeout (backend.test_health_check.TestHealthCheckMonitor.test_rejects_negative_timeout) ... ok
+test_rejects_zero_timeout (backend.test_health_check.TestHealthCheckMonitor.test_rejects_zero_timeout) ... ok
+test_slow_probe_times_out (backend.test_health_check.TestHealthCheckMonitor.test_slow_probe_times_out) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.373s
+
+OK

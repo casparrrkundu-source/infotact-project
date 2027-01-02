@@ -1,0 +1,57 @@
+Stack dump for PID 15564, thread 13736 (task 2020839754160; most recent call last):
+  File "<task>", in Task-1
+  File ".venv\Lib\site-packages\uvicorn\server.py", line 91, in Server.serve
+    await self._serve(sockets)
+  File ".venv\Lib\site-packages\uvicorn\server.py", line 108, in Server._serve
+    await self.main_loop()
+  File ".venv\Lib\site-packages\uvicorn\server.py", line 249, in Server.main_loop
+    await asyncio.sleep(0.1)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\tasks.py", line 732, in sleep
+    return await future
+
+Stack dump, thread 13736 (task 2020841196880; most recent call last):
+  File "<task>", in Task-8
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\windows_events.py", line 567, in IocpProactor.accept.<locals>.accept_coro
+    await future
+
+Stack dump, thread 13736 (task 2020839758960; most recent call last):
+  File "<task>", in Task-2
+  File ".venv\Lib\site-packages\uvicorn\lifespan\on.py", line 86, in LifespanOn.main
+    await app(scope, self.receive, self.send)
+  File ".venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 30, in ProxyHeadersMiddleware.__call__
+    return await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\applications.py", line 1209, in FastAPI.__call__
+    await lifespan(
+  File ".venv\Lib\site-packages\fastapi\telemetry\_runtime.py", line 252, in lifespan
+    await app(scope, wrapped_receive, wrapped_send)
+  File ".venv\Lib\site-packages\starlette\applications.py", line 96, in Starlette.__call__
+    await self.middleware_stack(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\middleware\errors.py", line 151, in ServerErrorMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in ExceptionTelemetryMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in AppBodyLimitMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\middleware\cors.py", line 79, in CORSMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\middleware\exceptions.py", line 49, in ExceptionMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in AsyncExitStackMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\routing.py", line 697, in Router.__call__
+    await self.middleware_stack(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 2956, in APIRouter.app
+    await self.lifespan(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\routing.py", line 682, in Router.lifespan
+    await receive()
+  File ".venv\Lib\site-packages\fastapi\telemetry\_runtime.py", line 228, in lifespan.<locals>.wrapped_receive
+    message = await receive()
+  File ".venv\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in LifespanOn.receive
+    return await self.receive_queue.get()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\queues.py", line 186, in Queue.get
+    await getter
+
+Stack dump, thread 13736 (task 2020841201040; most recent call last):
+  File "<task>", in Task-9
+  File ".venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 425, in RequestResponseCycle.run_asgi
+    result = await app(  # type: ignore[func-returns-value]

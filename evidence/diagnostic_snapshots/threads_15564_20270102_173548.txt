@@ -1,0 +1,113 @@
+Stack dump for PID 15564, thread 26032 (idle; most recent call last):
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1181, in Thread._bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1219, in Thread._bootstrap_inner
+    self._context.run(self.run)
+  File ".venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1113, in WorkerThread.run
+    item = self.queue.get()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\queue.py", line 199, in Queue.get
+    self.not_empty.wait()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 363, in Condition.wait
+    waiter.acquire()
+
+Stack dump, thread 42296 (has GIL, on CPU; most recent call last):
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1181, in Thread._bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1219, in Thread._bootstrap_inner
+    self._context.run(self.run)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1161, in Thread.run
+    self._target(*self._args, **self._kwargs)
+  File "backend\app\event_loop_watchdog.py", line 122, in EventLoopWatchdog._monitor_loop
+    self._capture_snapshot()
+  File "backend\app\event_loop_watchdog.py", line 159, in EventLoopWatchdog._capture_snapshot
+    result = self.on_stall()
+  File "backend\app\main.py", line 37, in <lambda>
+    on_stall=lambda: diagnostic_snapshot_manager.capture(
+  File "backend\app\diagnostic_snapshots.py", line 66, in DiagnosticSnapshotManager.capture
+    stack_frames = dump_stack(pid, **options)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\profiling\sampling\sample.py", line 568, in dump_stack
+    return profiler.dump_stack(async_aware=async_aware)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\profiling\sampling\sample.py", line 128, in SampleProfiler.dump_stack
+    return self._get_stack_trace(async_aware=async_aware)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\profiling\sampling\sample.py", line 124, in SampleProfiler._get_stack_trace
+    return self.unwinder.get_stack_trace()
+
+Stack dump, thread 13736 (main thread, idle; most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File ".venv\Lib\site-packages\uvicorn\__main__.py", line 4, in <module>
+    uvicorn.main()
+  File ".venv\Lib\site-packages\click\core.py", line 1653, in Command.__call__
+    return self.main(*args, **kwargs)
+  File ".venv\Lib\site-packages\click\core.py", line 1560, in Command.main
+    rv = self.invoke(ctx)
+  File ".venv\Lib\site-packages\click\core.py", line 1414, in Command.invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File ".venv\Lib\site-packages\click\core.py", line 911, in Context.invoke
+    return callback(*args, **kwargs)
+  File ".venv\Lib\site-packages\uvicorn\main.py", line 476, in main
+    run(
+  File ".venv\Lib\site-packages\uvicorn\main.py", line 666, in run
+    server.run()
+  File ".venv\Lib\site-packages\uvicorn\server.py", line 87, in Server.run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\runners.py", line 128, in Runner.run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\base_events.py", line 717, in BaseEventLoop.run_until_complete
+    self.run_forever()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\base_events.py", line 688, in BaseEventLoop.run_forever
+    self._run_once()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\base_events.py", line 2079, in BaseEventLoop._run_once
+    handle._run()
+  File "C:\Users\acer\AppData\Local\Python\pythoncore-3.15-64\Lib\asyncio\events.py", line 94, in Handle._run
+    self._context.run(self._callback, *self._args)
+  File ".venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 425, in RequestResponseCycle.run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File ".venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in ProxyHeadersMiddleware.__call__
+    return await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\applications.py", line 1222, in FastAPI.__call__
+    await super().__call__(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\applications.py", line 96, in Starlette.__call__
+    await self.middleware_stack(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in ServerErrorMiddleware.__call__
+    await self.app(scope, receive, _send)
+  File ".venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in ExceptionTelemetryMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in AppBodyLimitMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in CORSMiddleware.__call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File ".venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in CORSMiddleware.simple_response
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in ExceptionMiddleware.__call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrap_app_handling_exceptions.<locals>.wrapped_app
+    await app(scope, receive, sender)
+  File ".venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in AsyncExitStackMiddleware.__call__
+    await self.app(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\routing.py", line 697, in Router.__call__
+    await self.middleware_stack(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 2969, in APIRouter.app
+    await route.handle(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 1926, in _IncludedRouter.handle
+    await self.original_router.handle(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 3055, in APIRouter.handle
+    await included_router._handle_selected(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 1955, in _IncludedRouter._handle_selected
+    await original_route.handle(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 1379, in APIRoute.handle
+    await effective_context.app(scope, receive, send)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 179, in request_response.<locals>.app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File ".venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrap_app_handling_exceptions.<locals>.wrapped_app
+    await app(scope, receive, sender)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 165, in request_response.<locals>.app.<locals>.app
+    response = await f(request)
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 769, in get_request_handler.<locals>.app
+    raw_response = await run_endpoint_function(
+  File ".venv\Lib\site-packages\fastapi\routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+  File "backend\app\simulator.py", line 75, in simulate_event_loop_blocker
+    time.sleep(milliseconds / 1000)

@@ -1,5 +1,7 @@
 import asyncio
 import json
+import os
+from contextlib import asynccontextmanager
 from datetime import datetime
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
@@ -10,13 +12,57 @@ from .blocker_detector_integrated import EventLoopBlockerDetector
 from .system_monitor import get_system_metrics
 from .live_profiler import LiveProfilerService
 from .live_snapshot_storage import LiveSnapshotStorage
+from .health_check import HealthCheckMonitor
+from .diagnostic_snapshots import DiagnosticSnapshotManager
+from .event_loop_watchdog import EventLoopWatchdog
+
+
+# --------------------------------------------------
+# Application services
+# --------------------------------------------------
+
+blocker_detector = EventLoopBlockerDetector(threshold_ms=50)
+
+live_profiler = LiveProfilerService()
+snapshot_storage = LiveSnapshotStorage()
+health_monitor = HealthCheckMonitor()
+
+diagnostic_snapshot_manager = DiagnosticSnapshotManager(
+    output_dir="evidence/diagnostic_snapshots"
+)
+
+event_loop_watchdog = EventLoopWatchdog(
+    interval_seconds=0.1,
+    stall_threshold_seconds=0.25,
+    on_stall=lambda: diagnostic_snapshot_manager.capture(
+        os.getpid()
+    ),
+)
+
+
+# --------------------------------------------------
+# Application lifecycle
+# --------------------------------------------------
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Start and stop the independent event-loop watchdog."""
+
+    event_loop_watchdog.start(asyncio.get_running_loop())
+
+    try:
+        yield
+    finally:
+        event_loop_watchdog.stop()
 
 
 app = FastAPI(
     title="TachyonPulse",
     description="Python Performance Monitoring and Profiling System",
-    version="0.1.0"
+    version="0.1.0",
+    lifespan=lifespan,
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -30,16 +76,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # Connect the workload simulator
 app.include_router(simulator_router)
 
-# Existing event-loop blocker detector
-blocker_detector = EventLoopBlockerDetector(threshold_ms=50)
 
-# Continuous external profiler
-live_profiler = LiveProfilerService()
-snapshot_storage = LiveSnapshotStorage()
-
+# --------------------------------------------------
+# Basic application APIs
+# --------------------------------------------------
 
 @app.get("/system/metrics")
 def system_metrics():
@@ -56,12 +100,24 @@ def home():
 
 
 @app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "timestamp": datetime.now().isoformat()
-    }
+async def health_check():
+    result = await health_monitor.check()
 
+    if result["status"] == "timed_out":
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=503, content=result)
+
+    return result
+
+
+@app.get("/health/watchdog")
+def watchdog_status():
+    return event_loop_watchdog.get_status()
+
+
+# --------------------------------------------------
+# Event-loop blocker detection
+# --------------------------------------------------
 
 @app.get("/blockers")
 def get_blockers():
@@ -219,10 +275,7 @@ async def flamegraph_websocket(websocket: WebSocket):
 
     try:
         while True:
-            # Get the latest flamegraph data
             snapshot = live_profiler.get_snapshot()
-
-            # Get the actual profiler status and sample count
             status = live_profiler.get_status()
 
             await websocket.send_json({

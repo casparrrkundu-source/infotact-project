@@ -1,0 +1,52 @@
+﻿TACHYONPULSE
+AUTOMATIC HUNG-PROCESS SNAPSHOT VALIDATION
+
+Date: 2 January 2027
+Server PID: 15564
+Watchdog threshold: 250 ms
+Test workload: 500 ms event-loop blocker
+
+INITIAL INTEGRATION TEST
+Actual block: 500.54 ms
+Stalls detected: 1
+Recoveries detected: 1
+Thread snapshot: PASS
+Async snapshot: PASS
+Metadata: PASS
+Errors: 0
+
+REPEATABILITY TEST
+
+Run 1:
+Actual block: 500.39 ms
+Total stalls: 2
+Total recoveries: 2
+Thread snapshot: PASS
+Async snapshot: PASS
+Metadata: PASS
+Errors: 0
+Result: PASS
+
+Run 2:
+Actual block: 500.61 ms
+Total stalls: 3
+Total recoveries: 3
+Thread snapshot: PASS
+Async snapshot: PASS
+Metadata: PASS
+Errors: 0
+Result: PASS
+
+Run 3:
+Actual block: 500.30 ms
+Total stalls: 4
+Total recoveries: 4
+Thread snapshot: PASS
+Async snapshot: PASS
+Metadata: PASS
+Errors: 0
+Result: PASS
+
+FINAL RESULT:
+3 consecutive repeatability tests passed.
+All automatic snapshot captures succeeded.
