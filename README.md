@@ -20,8 +20,8 @@ The project combines external process profiling, event-loop blocker detection, d
 | Development environment | Windows, PowerShell, VS Code |
 | Python version | Python 3.15.3 |
 | Repository | [GitHub Repository](https://github.com/casparrrkundu-source/infotact-project) |
-| Development deadline | 6 January 2027 |
-| Submission date | 7 January 2027 |
+| Development deadline | |
+| Submission date |  |
 
 ---
 
